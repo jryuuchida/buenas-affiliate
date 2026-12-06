@@ -236,7 +236,35 @@ html.scroll-mode{overflow-x:clip;overflow-y:visible}
   .jstep .tx{display:flex;flex-direction:column;gap:2px;align-items:flex-start}
 }
 
-/* S8 two ways */
+/* S8 mall & deals */
+.rw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-top:24px}
+.rwc{display:flex;gap:16px;align-items:center;border-radius:26px;padding:16px 18px;background:var(--ink-1);box-shadow:inset 0 0 0 1px var(--ink-3);position:relative;overflow:hidden}
+.rwc.hot{background:linear-gradient(150deg,#3b1d16,var(--ink-1) 60%);box-shadow:inset 0 0 0 1px rgba(247,148,29,.45)}
+.rwv{position:relative;flex:0 0 clamp(92px,27vw,150px);aspect-ratio:1;display:grid;place-items:center}
+.rwv img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.rwc.hot{flex-direction:column;align-items:flex-start;gap:12px}
+.rwc.hot .rwv{flex:none;width:100%;aspect-ratio:auto;height:clamp(120px,38vw,180px)}
+.rwc.hot .off{right:8%;top:4px;font-size:11px}
+.rwv i{position:absolute;left:50%;top:0;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--gold);box-shadow:inset 0 -3px 0 rgba(0,0,0,.2),0 0 0 2px var(--ink-1);opacity:0;--dy:30px}
+.rwv i:nth-child(3){background:var(--red)}
+.rwt{display:flex;flex-direction:column;gap:6px;min-width:0}
+.rwt h3{font-size:1.3rem}
+.rwt p{color:var(--mute);font-size:15px;line-height:1.4}
+.off{position:absolute;right:-6px;top:0;font-family:var(--f-d);font-weight:800;font-size:10px;letter-spacing:.04em;text-transform:uppercase;background:var(--red);color:#fff;border-radius:99px;padding:4px 9px;transform:rotate(8deg);white-space:nowrap;box-shadow:0 6px 14px -4px rgba(0,0,0,.6)}
+@media(min-width:860px){
+  .rwc{flex-direction:column;align-items:flex-start;padding:26px;gap:18px}
+  .rwv{flex:none;width:100%;aspect-ratio:auto;height:clamp(150px,24vh,230px)}
+  .rwc.hot .rwv{height:clamp(150px,24vh,230px)}
+  .rwv i{--dy:64px}
+  .rwc.hot .off{right:12%;top:6px;font-size:12px}
+}
+.loop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:22px;font-family:var(--f-d);font-weight:600;font-size:clamp(.8rem,2.2vw,1rem)}
+.loop span{position:relative;background:var(--ink-2);border-radius:12px;padding:8px 13px;box-shadow:inset 0 0 0 1px var(--ink-3)}
+.loop span:last-child{background:var(--grad);color:var(--ink);box-shadow:none}
+.loop i{flex:none;width:18px;height:2px;background:var(--grad);position:relative}
+.loop i::after{content:"";position:absolute;right:-2px;top:-4px;border-left:8px solid #FF2A00;border-top:5px solid transparent;border-bottom:5px solid transparent}
+
+/* S9 two ways */
 .ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:34px}
 .way{border-radius:28px;padding:30px 28px;background:var(--ink-1);box-shadow:inset 0 0 0 1px var(--ink-3);display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
 .way.hot{background:linear-gradient(150deg,#3b1d16,var(--ink-1) 60%);box-shadow:inset 0 0 0 1px rgba(247,148,29,.45)}
@@ -459,7 +487,29 @@ img{height:auto}
   .scroll-mode .jstep:not(:last-child)::after{left:43px;top:calc(100% - 8px);width:2px;height:16px;background:var(--orange);transform:scaleY(0)}
 }
 
-/* 9 player commission: the promo swap plays when the headline is on sight */
+/* 8 mall & deals: coins go into the Mall, the monthly drop lands, the loop turns */
+.scroll-mode [data-g=mall].play .rwv i{animation:coinIn .8s cubic-bezier(.5,0,.85,.7) both}
+.scroll-mode [data-g=mall].play .rwv i:nth-child(2){animation-delay:.5s;--x:-30px}
+.scroll-mode [data-g=mall].play .rwv i:nth-child(3){animation-delay:.85s;--x:26px}
+.scroll-mode [data-g=mall].play .rwv i:nth-child(4){animation-delay:1.2s;--x:-6px}
+.scroll-mode [data-g=mall].play .rwv img{animation:land .35s ease-out 1.2s 3}
+@keyframes coinIn{0%{transform:translate3d(var(--x,0),-54px,0);opacity:0}18%{opacity:1}88%{opacity:1}100%{transform:translate3d(0,var(--dy),0) scale(.55);opacity:0}}
+.scroll-mode [data-g=deals] .rwv img{opacity:0;transform:translate3d(0,-80px,0) scale(.9);transition:opacity .3s .3s,transform .8s cubic-bezier(.3,1.5,.5,1) .3s}
+.scroll-mode [data-g=deals].go .rwv img{opacity:1;transform:none}
+.scroll-mode [data-g=deals] .off{transform:rotate(8deg) scale(0);transition:transform .5s cubic-bezier(.3,1.8,.5,1) 1.05s}
+.scroll-mode [data-g=deals].go .off{transform:rotate(8deg)}
+.scroll-mode [data-g=loop]>*{opacity:0;transform:translate3d(-10px,0,0);transition:opacity .4s var(--ease),transform .5s var(--ease)}
+.scroll-mode [data-g=loop].go>*{opacity:1;transform:none}
+.scroll-mode [data-g=loop].go>:nth-child(2){transition-delay:.15s}.scroll-mode [data-g=loop].go>:nth-child(3){transition-delay:.3s}.scroll-mode [data-g=loop].go>:nth-child(4){transition-delay:.45s}.scroll-mode [data-g=loop].go>:nth-child(5){transition-delay:.6s}.scroll-mode [data-g=loop].go>:nth-child(6){transition-delay:.75s}.scroll-mode [data-g=loop].go>:nth-child(7){transition-delay:.9s}
+.scroll-mode [data-g=loop] span::after{content:"";position:absolute;inset:0;border-radius:12px;box-shadow:inset 0 0 0 2px var(--gold),0 0 18px rgba(255,215,0,.35);opacity:0}
+.scroll-mode [data-g=loop].play span::after{animation:lp 2.8s linear 2 both}
+.scroll-mode [data-g=loop].play span:nth-of-type(1)::after{animation-delay:1.3s}
+.scroll-mode [data-g=loop].play span:nth-of-type(2)::after{animation-delay:2s}
+.scroll-mode [data-g=loop].play span:nth-of-type(3)::after{animation-delay:2.7s}
+.scroll-mode [data-g=loop].play span:nth-of-type(4)::after{animation-delay:3.4s}
+@keyframes lp{0%{opacity:0}5%{opacity:1}22%{opacity:1}30%{opacity:0}100%{opacity:0}}
+
+/* 10 player commission: the promo swap plays when the headline is on sight */
 .scroll-mode [data-g=swap].go .swap .old{font-size:.55em;color:var(--dim)}
 .scroll-mode [data-g=swap].go .swap .old::after{transform:rotate(-9deg) scaleX(1)}
 .scroll-mode [data-g=swap].go .swap .new{max-width:3.4em;opacity:1;transform:none}
@@ -673,7 +723,28 @@ img{height:auto}
     </div>
   </section>
 
-  <!-- 8 TWO WAYS -->
+  <!-- 8 MALL & DEALS -->
+  <section class="slide s-rw">
+    <div class="in">
+      <p class="eyebrow" data-a style="--i:0">Buenas Mall &amp; Buenas Deals</p>
+      <h2 class="h-l" data-a style="--i:1;margin-top:12px;max-width:20ch">Ang naipong Buenas Coins, <span class="g">nagiging rewards.</span></h2>
+      <p class="lede" data-a style="--i:2;margin-top:16px">Nag-iipon ng Buenas Coins ang players mo habang naglalaro. Dalawa ang pwede nilang paggamitan.</p>
+      <div class="rw">
+        <article class="rwc" data-a data-g="mall" data-t=".7" style="--i:3">
+          <div class="rwv"><img src="../assets/mall.webp" alt="" width="360" height="360" decoding="async" loading="lazy"><i></i><i></i><i></i></div>
+          <div class="rwt"><span class="pill">Always open</span><h3>Buenas Mall</h3><p>Ipalit ang Buenas Coins sa chips at rewards. Anytime, kahit ilang beses.</p></div>
+        </article>
+        <article class="rwc hot" data-a data-g="deals" data-t=".7" style="--i:4">
+          <div class="rwv"><img src="../assets/gadgets.webp" alt="" width="900" height="598" decoding="async" loading="lazy"><b class="off">Up to 90% off</b></div>
+          <div class="rwt"><span class="pill x">Every month</span><h3>Buenas Deals</h3><p>Monthly drop ng gadgets at chips, up to 90% off in Buenas Coins. Limited ang items, kaya unahan.</p></div>
+        </article>
+      </div>
+      <div class="loop" data-a data-g="loop" data-t="1" style="--i:5"><span>Play</span><i></i><span>Collect Buenas Coins</span><i></i><span>Redeem</span><i></i><span>Play again</span></div>
+      <p class="lede" data-a style="--i:6;font-size:1rem;margin-top:14px;max-width:46ch"><b style="color:var(--paper)">Kaya bumabalik ang players.</b> At habang active sila, tuloy ang commission mo.</p>
+    </div>
+  </section>
+
+  <!-- 9 TWO WAYS -->
   <section class="slide">
     <div class="in">
       <p class="eyebrow" data-a style="--i:0">How you earn</p>
@@ -695,7 +766,7 @@ img{height:auto}
     </div>
   </section>
 
-  <!-- 9 PLAYER COMMISSION -->
+  <!-- 10 PLAYER COMMISSION -->
   <section class="slide" id="sl-pc">
     <div class="in">
       <div class="calc-grid">
@@ -734,7 +805,7 @@ img{height:auto}
     </div>
   </section>
 
-  <!-- 10 HOST OVERRIDE -->
+  <!-- 11 HOST OVERRIDE -->
   <section class="slide" id="sl-ov">
     <div class="in">
       <div class="calc-grid">
@@ -777,7 +848,7 @@ img{height:auto}
     </div>
   </section>
 
-  <!-- 11 COMBINED -->
+  <!-- 12 COMBINED -->
   <section class="slide" id="sl-sum">
     <div class="in">
       <p class="eyebrow" data-a style="--i:0">Both ways, together</p>
@@ -790,13 +861,13 @@ img{height:auto}
         <div class="card total" data-a data-g="total" data-t=".85" style="--i:6"><span>Total kada buwan</span><b id="s-tot">₱23,000</b><small>Example lang. Depende sa activity ng players at hosts mo.</small></div>
       </div>
       <div class="edit" data-a style="--i:7">
-        <button class="ghost" type="button" data-go="9">Baguhin ang players</button>
-        <button class="ghost" type="button" data-go="10">Baguhin ang hosts</button>
+        <button class="ghost" type="button" data-go="sl-pc">Baguhin ang players</button>
+        <button class="ghost" type="button" data-go="sl-ov">Baguhin ang hosts</button>
       </div>
     </div>
   </section>
 
-  <!-- 12 FAQ -->
+  <!-- 13 FAQ -->
   <section class="slide">
     <div class="in">
       <p class="eyebrow" data-a style="--i:0">Mga madalas itanong</p>
@@ -812,7 +883,7 @@ img{height:auto}
     </div>
   </section>
 
-  <!-- 13 CTA -->
+  <!-- 14 CTA -->
   <section class="slide s-end">
     <div class="glow"></div>
     <div class="in center" style="text-align:center">
@@ -834,7 +905,7 @@ img{height:auto}
 <div class="foot">
   <div class="nav">
     <button class="btn btn-prev" id="prev" type="button" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
-    <span class="count num" id="count">1 / 13</span>
+    <span class="count num" id="count">1 / 14</span>
     <button class="btn btn-next" id="next" type="button"><span id="next-t">Start</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
   </div>
 </div>
@@ -886,7 +957,7 @@ img{height:auto}
   }
   $('#prev').onclick=()=>show(idx-1);
   $('#next').onclick=()=>show(idx+1);
-  $$('[data-go]').forEach(b=>b.onclick=()=>show(+b.dataset.go-1));
+  $$('[data-go]').forEach(b=>b.onclick=()=>show(slides.indexOf($('#'+b.dataset.go))));
   document.addEventListener('keydown',e=>{
     if(!gate.hidden||SCROLL) return;
     const t=e.target; if(t&&(t.tagName==='INPUT'||t.tagName==='SUMMARY')) return;
@@ -929,7 +1000,7 @@ img{height:auto}
     $('#s-tot').dataset.v=mo+ov; $('#s-tot').textContent=peso(mo+ov);
   }
   [pl,gg,hn,hg].forEach(el=>el.addEventListener('input',calc)); calc();
-  hooks[10]=()=>{ const el=$('#s-tot'); count(el,+el.dataset.v,peso,1400); };
+  hooks[slides.indexOf($('#sl-sum'))]=()=>{ const el=$('#s-tot'); count(el,+el.dataset.v,peso,1400); };
 
   /* first-visit slider nudge, so people see it moves */
   function nudge(el,to,dur){ return new Promise(res=>{ const from=+el.value, t0=performance.now(); let stop=false; const c=()=>{ if(stop) return; stop=true; cancelDemo=null; el.value=from; calc(); el.classList.remove('demo'); res(); }; cancelDemo=c;
@@ -937,9 +1008,9 @@ img{height:auto}
     (function f(t){ if(stop) return; const k=Math.min(1,(t-t0)/dur), e=(1-Math.cos(k*2*Math.PI))/2, v=Math.round(from+(to-from)*e); if(+el.value!==v){ el.value=v; calc(); }
       if(k<1) requestAnimationFrame(f); else c(); })(t0); }); }
   const seen={};
-  async function demo(key,list){ if(reduce||seen[key]) return; seen[key]=1; await new Promise(r=>setTimeout(r,1100)); for(const [el,to] of list){ if(idx!==(key==='pc'?8:9)) return; await nudge(el,to,1500); await new Promise(r=>setTimeout(r,180)); } }
-  hooks[8]=()=>demo('pc',[[pl,60],[gg,Math.min(+gg.max,+gg.value+30)]]);
-  hooks[9]=()=>demo('ov',[[hn,12],[hg,Math.min(+hg.max,+hg.value+20)]]);
+  async function demo(key,list){ if(reduce||seen[key]) return; seen[key]=1; await new Promise(r=>setTimeout(r,1100)); for(const [el,to] of list){ if(idx!==slides.indexOf($(key==='pc'?'#sl-pc':'#sl-ov'))) return; await nudge(el,to,1500); await new Promise(r=>setTimeout(r,180)); } }
+  hooks[slides.indexOf($('#sl-pc'))]=()=>demo('pc',[[pl,60],[gg,Math.min(+gg.max,+gg.value+30)]]);
+  hooks[slides.indexOf($('#sl-ov'))]=()=>demo('ov',[[hn,12],[hg,Math.min(+hg.max,+hg.value+20)]]);
 
   /* ---------- scroll view: every element animates when it is on sight ---------- */
   let scrollStarted=false;
