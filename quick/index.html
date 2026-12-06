@@ -135,18 +135,26 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 
 /* S4 chart */
 .chart-wrap{margin-top:30px}
-.chart{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(6px,2vw,20px);align-items:end;height:clamp(220px,40vh,380px);border-bottom:1px solid var(--ink-3)}
-.col{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:6px;min-width:0}
-.col .tot{font-family:var(--f-d);font-weight:600;font-size:clamp(.62rem,1.8vw,.9rem);white-space:nowrap;color:var(--mute)}
-.col .bar{width:100%;display:flex;flex-direction:column;justify-content:flex-end;border-radius:10px 10px 0 0;overflow:hidden;transform-origin:50% 100%;transform:scaleY(0);transition:transform 1s var(--ease)}
-.slide.on .col .bar{transform:scaleY(1);transition-delay:calc(.45s + var(--i) * .09s)}
+.chart{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(6px,2vw,20px);align-items:end;height:clamp(240px,40vh,400px);padding-top:52px;border-bottom:1px solid var(--ink-3)}
+.col{height:100%;display:flex;align-items:flex-end;min-width:0}
+.bw{position:relative;width:100%}
+.lab{position:absolute;left:-10px;right:-10px;bottom:100%;padding-bottom:6px;display:flex;flex-direction:column;align-items:center;gap:1px;opacity:0;transition:opacity .5s}
+.slide.on .lab{opacity:1;transition-delay:calc(.9s + var(--i) * .09s)}
+.lab .tot{font-family:var(--f-d);font-weight:600;font-size:clamp(.6rem,1.8vw,.9rem);white-space:nowrap;color:var(--mute)}
+.lab .sh{font-family:var(--f-d);font-weight:700;font-size:clamp(.7rem,2vw,1rem);color:var(--orange);opacity:0;transition:opacity .5s}
+.slide.on .lab .sh{opacity:1;transition-delay:calc(1.6s + var(--i) * .12s)}
+.col.last .sh{color:var(--gold);font-size:clamp(.85rem,2.6vw,1.3rem)}
+.bar{height:100%;width:100%;display:flex;flex-direction:column;justify-content:flex-end;border-radius:10px 10px 0 0;overflow:hidden;transform-origin:50% 100%;transform:scaleY(0);transition:transform 1s var(--ease)}
+.slide.on .bar{transform:scaleY(1);transition-delay:calc(.45s + var(--i) * .09s)}
 .bar .land{background:#4A3B48;flex:none}
 .bar .onl{background:var(--grad);flex:none;transform-origin:50% 100%;transform:scaleY(0);transition:transform .8s var(--ease)}
 .slide.on .bar .onl{transform:scaleY(1);transition-delay:calc(1.3s + var(--i) * .12s)}
 .bar .nb{background:#4A3B48;opacity:.55;flex:none}
-.col .sh{font-family:var(--f-d);font-weight:700;font-size:clamp(.7rem,2vw,1rem);color:var(--orange);opacity:0;transition:opacity .5s}
-.slide.on .col .sh{opacity:1;transition-delay:calc(1.6s + var(--i) * .12s)}
-.col.last .sh{color:var(--gold);font-size:clamp(.85rem,2.6vw,1.3rem)}
+.gr{margin-top:2px!important;font-size:11px!important;color:var(--good)!important}
+.gr .dn{color:#ff6a5c}
+.eras{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(6px,2vw,20px);margin-top:10px}
+.eras span{text-align:center;font-family:var(--f-d);font-weight:600;font-size:clamp(.55rem,1.6vw,.78rem);letter-spacing:.04em;color:var(--mute);border-top:2px solid var(--ink-3);padding-top:6px}
+.eras .hot{color:var(--gold);border-top-color:var(--orange)}
 .yrs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(6px,2vw,20px);margin-top:8px;text-align:center;font-size:12px;color:var(--mute)}
 .legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-size:13px;color:var(--mute)}
 .legend span{display:inline-flex;align-items:center;gap:8px}
@@ -164,6 +172,18 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .pl-num span{color:var(--mute);font-size:15px}
 @media(min-width:860px){.pl-grid{grid-template-columns:1.1fr .9fr}}
 
+/* mindset: two kinds */
+.s-two .glow{background:radial-gradient(45% 50% at 75% 55%,rgba(247,148,29,.22),transparent 70%)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:30px}
+.kind{border-radius:28px;padding:28px 26px;background:var(--ink-1);box-shadow:inset 0 0 0 1px var(--ink-3);display:flex;flex-direction:column;gap:8px}
+.kind.hot{background:linear-gradient(150deg,#3b1d16,var(--ink-1) 60%);box-shadow:inset 0 0 0 1px rgba(247,148,29,.45)}
+.kind .ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--ink-2);color:var(--orange)}
+.kind .ico svg{width:26px;height:26px}
+.kind h3{font-size:1.4rem;margin-top:6px}
+.kind .kn{font-family:var(--f-d);font-weight:800;font-size:clamp(2.8rem,8vw,4.4rem);line-height:1;letter-spacing:-.04em}
+.kind p{color:var(--mute)}
+.kind .kw{color:var(--paper);border-top:1px solid var(--ink-3);padding-top:12px;margin-top:6px}
+.kind .kw b{font-family:var(--f-d);font-weight:600}
 /* S6 for them */
 .s-them .bg{position:absolute;inset:0;z-index:-2}
 .s-them .bg img{width:100%;height:100%;object-fit:cover;opacity:.42;transform:scale(1.08);transition:transform 8s linear}
@@ -219,7 +239,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .field label{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:15px}
 .field output{font-family:var(--f-d);color:var(--gold)}
 .scale{display:flex;justify-content:space-between;font-size:11px;color:var(--dim)}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:4px;background:var(--ink-3);touch-action:pan-y}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:4px;background:var(--ink-3)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--paper);border:6px solid var(--orange);cursor:pointer;transition:box-shadow .3s}
 input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--paper);border:6px solid var(--orange);cursor:pointer}
 input[type=range].demo::-webkit-slider-thumb{box-shadow:0 0 0 10px rgba(247,148,29,.3)}
@@ -255,6 +275,7 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
 .xmas .t{display:flex;flex-direction:column;gap:3px;min-width:0}
 .xmas .t b{font-family:var(--f-d);font-size:15px;line-height:1.25}
 .xmas .t span{font-size:13px;color:var(--peach)}
+.xmas .t .tag{color:var(--ink);font-size:10px;white-space:nowrap}
 .tag{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-family:var(--f-d);font-weight:700;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:var(--gold);border-radius:99px;padding:3px 9px}
 .snow i{position:absolute;top:-6px;width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.75);animation:snow linear infinite}
 @keyframes snow{0%{transform:translateY(0);opacity:0}10%{opacity:1}100%{transform:translateY(120px);opacity:0}}
@@ -311,7 +332,7 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
 .fine{font-size:11px;color:var(--dim);max-width:62ch;margin:12px auto 0}
 
 @media (prefers-reduced-motion:reduce){
-  .slide,.slide.on,[data-a],.slide.on [data-a],.col .bar,.bar .onl,.col .sh,.dots i,.rung .blk,.journey::before,.swap *,.xmas{transition:none!important;animation:none!important}
+  .slide,.slide.on,[data-a],.slide.on [data-a],.bar,.bar .onl,.lab,.lab .sh,.dots i,.rung .blk,.journey::before,.swap *,.xmas{transition:none!important;animation:none!important}
   .slide{transform:none;filter:none}
   .snow{display:none}
 }
@@ -390,16 +411,18 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
       <p class="eyebrow" data-a style="--i:0">Online is taking over</p>
       <h2 class="h-l" data-a style="--i:1;margin-top:12px;max-width:18ch">Lagpas kalahati na, <span class="g">online.</span></h2>
       <div class="chart-wrap" data-a style="--i:2">
-        <div class="chart" role="img" aria-label="Philippine gaming GGR 2019 to 2025. Online share: 14% in 2022, 20% in 2023, 42% in 2024, 51% in 2025.">
-          <div class="col" style="--i:0"><span class="sh"></span><span class="tot">₱256B</span><div class="bar" style="height:64.6%"><span class="nb" style="height:100%"></span></div></div>
-          <div class="col" style="--i:1"><span class="sh"></span><span class="tot">₱99B</span><div class="bar" style="height:25%"><span class="nb" style="height:100%"></span></div></div>
-          <div class="col" style="--i:2"><span class="sh"></span><span class="tot">₱113B</span><div class="bar" style="height:28.5%"><span class="nb" style="height:100%"></span></div></div>
-          <div class="col" style="--i:3"><span class="sh">14%</span><span class="tot">₱214B</span><div class="bar" style="height:54%"><span class="onl" style="height:14%"></span><span class="land" style="height:86%"></span></div></div>
-          <div class="col" style="--i:4"><span class="sh">20%</span><span class="tot">₱285B</span><div class="bar" style="height:72%"><span class="onl" style="height:20%"></span><span class="land" style="height:80%"></span></div></div>
-          <div class="col" style="--i:5"><span class="sh">42%</span><span class="tot">₱372B</span><div class="bar" style="height:94%"><span class="onl" style="height:42%"></span><span class="land" style="height:58%"></span></div></div>
-          <div class="col last" style="--i:6"><span class="sh">51%</span><span class="tot">₱396B</span><div class="bar" style="height:100%"><span class="onl" style="height:51%"></span><span class="land" style="height:49%"></span></div></div>
+        <div class="chart" role="img" aria-label="Philippine gaming GGR 2019 to 2025: 256, 99, 113, 214, 285, 372 and 396 billion pesos. Online share: 14% in 2022, 20% in 2023, 42% in 2024, 51% in 2025.">
+          <div class="col" style="--i:0"><div class="bw" style="height:64.6%"><span class="lab"><span class="tot">₱256B</span></span><div class="bar"><span class="nb" style="height:100%"></span></div></div></div>
+          <div class="col" style="--i:1"><div class="bw" style="height:25%"><span class="lab"><span class="tot">₱99B</span></span><div class="bar"><span class="nb" style="height:100%"></span></div></div></div>
+          <div class="col" style="--i:2"><div class="bw" style="height:28.5%"><span class="lab"><span class="tot">₱113B</span></span><div class="bar"><span class="nb" style="height:100%"></span></div></div></div>
+          <div class="col" style="--i:3"><div class="bw" style="height:54%"><span class="lab"><span class="sh">14%</span><span class="tot">₱214B</span></span><div class="bar"><span class="onl" style="height:14%"></span><span class="land" style="height:86%"></span></div></div></div>
+          <div class="col" style="--i:4"><div class="bw" style="height:72%"><span class="lab"><span class="sh">20%</span><span class="tot">₱285B</span></span><div class="bar"><span class="onl" style="height:20%"></span><span class="land" style="height:80%"></span></div></div></div>
+          <div class="col" style="--i:5"><div class="bw" style="height:94%"><span class="lab"><span class="sh">42%</span><span class="tot">₱372B</span></span><div class="bar"><span class="onl" style="height:42%"></span><span class="land" style="height:58%"></span></div></div></div>
+          <div class="col last" style="--i:6"><div class="bw" style="height:100%"><span class="lab"><span class="sh">51%</span><span class="tot">₱396B</span></span><div class="bar"><span class="onl" style="height:51%"></span><span class="land" style="height:49%"></span></div></div></div>
         </div>
         <div class="yrs num"><span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span></div>
+        <div class="yrs gr num" aria-hidden="true"><span class=""></span><span class="dn">▼ 61%</span><span class="">▲ 14%</span><span class="">▲ 89%</span><span class="">▲ 33%</span><span class="">▲ 31%</span><span class="">▲ 6%</span></div>
+        <div class="eras" aria-hidden="true"><span style="grid-column:1/2">Pre-pandemic</span><span style="grid-column:2/4">Pandemic</span><span style="grid-column:4/6">Reopening</span><span class="hot" style="grid-column:6/8">Online boom</span></div>
         <div class="legend"><span><s style="background:var(--grad)"></s>Online (e-games, e-bingo, online poker)</span><span><s style="background:#4A3B48"></s>Land-based casinos and others</span></div>
         <p class="src" style="margin-top:10px">Source: PAGCOR industry GGR. 2025 online: ₱201.12B of ₱396.14B (50.77%). Online share shown from 2022.</p>
       </div>
@@ -426,7 +449,33 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
     </div>
   </section>
 
-  <!-- 6 FOR THEM -->
+  <!-- 6 TWO KINDS -->
+  <section class="slide s-two" data-say="Sa industry na 'to, dalawa lang ang klase ng tao: naglalaro at hindi naglalaro. Kung naglalaro ka, dito ka sa Buenas kasi may balik. Kung hindi ka naglalaro, pwede ka pa ring kumita bilang host.">
+    <div class="glow"></div>
+    <div class="in">
+      <p class="eyebrow" data-a style="--i:0">The mindset</p>
+      <h2 class="h-l" data-a style="--i:1;margin-top:12px;max-width:18ch">Sa industry na 'to, <span class="g">2 klase ang tao.</span></h2>
+      <div class="two">
+        <div class="kind" data-a style="--i:2">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M8 10v4M6 12h4M15.5 11h.01M17.5 13h.01"/></svg></span>
+          <h3>Naglalaro</h3>
+          <div class="kn num g">~10M</div>
+          <p>active players sa licensed platforms, ayon sa PAGCOR.</p>
+          <p class="kw">Kung naglalaro ka na, dito ka sa Buenas. <b>Same na laro, may balik pa.</b></p>
+        </div>
+        <div class="kind hot" data-a style="--i:3">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 11l2 2 4-4"/></svg></span>
+          <h3>Hindi naglalaro</h3>
+          <div class="kn num">₱0</div>
+          <p>puhunan para makasali sa industry na 'to.</p>
+          <p class="kw">Hindi mo kailangang maglaro para kumita. <b>Ikaw ang magdadala ng players sa Buenas.</b></p>
+        </div>
+      </div>
+      <p class="src" data-a style="--i:4;margin-top:16px">Alin ka man sa dalawa, may lugar ka sa Buenas.</p>
+    </div>
+  </section>
+
+  <!-- 7 FOR THEM -->
   <section class="slide s-them" data-say="Kung may kakilala kang naglalaro sa casino o sa ibang online site, para sa kanila ang Buenas. Ikaw lang ang magpapakilala.">
     <div class="bg"><img src="../assets/t-2020.webp" alt=""></div>
     <div class="in center" style="text-align:center">
@@ -489,7 +538,7 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
           <h2 class="h-m" data-a style="--i:1">You earn <span class="swap"><span class="old">20%</span><span class="new g">25%</span></span> of your players' total GGR, <span class="g">every week.</span></h2>
           <div class="xmas" role="note">
             <div class="snow" aria-hidden="true"><i style="left:8%;animation-duration:6s"></i><i style="left:30%;animation-duration:8s;animation-delay:1s"></i><i style="left:52%;animation-duration:7s;animation-delay:2s"></i><i style="left:74%;animation-duration:9s;animation-delay:.5s"></i><i style="left:90%;animation-duration:6.5s;animation-delay:3s"></i></div>
-            <svg class="gift" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF3B30"/><stop offset="1" stop-color="#B6271C"/></linearGradient><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE45C"/><stop offset="1" stop-color="#F7941D"/></linearGradient></defs><rect x="22" y="52" width="76" height="56" rx="8" fill="url(#gb)"/><rect x="16" y="40" width="88" height="18" rx="6" fill="#E8302A"/><rect x="53" y="40" width="14" height="68" fill="url(#gg)"/><path d="M60 40c-6-14-24-18-26-8-2 9 14 9 26 8zM60 40c6-14 24-18 26-8 2 9-14 9-26 8z" fill="url(#gg)"/><circle cx="60" cy="38" r="5" fill="#FFD700"/><path d="M30 46c4-6 12-6 14 0-6 0-9 3-14 0z" fill="#1F9D55"/><circle cx="43" cy="46" r="3" fill="#FF2A00"/><text x="60" y="90" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="20" fill="#FFF6E6">+5%</text></svg>
+            <svg class="gift" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="xgBox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF3B30"/><stop offset="1" stop-color="#B6271C"/></linearGradient><linearGradient id="xgGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE45C"/><stop offset="1" stop-color="#F7941D"/></linearGradient></defs><rect x="22" y="52" width="76" height="56" rx="8" fill="url(#xgBox)"/><rect x="16" y="40" width="88" height="18" rx="6" fill="#E8302A"/><rect x="53" y="40" width="14" height="68" fill="url(#xgGold)"/><path d="M60 40c-6-14-24-18-26-8-2 9 14 9 26 8zM60 40c6-14 24-18 26-8 2 9-14 9-26 8z" fill="url(#xgGold)"/><circle cx="60" cy="38" r="5" fill="#FFD700"/><path d="M30 46c4-6 12-6 14 0-6 0-9 3-14 0z" fill="#1F9D55"/><circle cx="43" cy="46" r="3" fill="#FF2A00"/><text x="60" y="90" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="20" fill="#FFF6E6">+5%</text></svg>
             <div class="t"><span class="tag">Christmas promo · Limited time</span><b>Player Commission is 25% instead of 20%.</b><span>Pamasko namin sa hosts, for a limited time only.</span></div>
           </div>
           <p class="lede" data-a style="--i:3;font-size:1rem">Kasama ang lahat ng game types. Walang limit sa players. Bawal lang ang under 21 at government officials at employees.</p>
@@ -575,8 +624,8 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
         <div class="card total" data-a style="--i:6"><span>Total kada buwan</span><b id="s-tot">₱23,000</b><small>Example lang. Depende sa activity ng players at hosts mo.</small></div>
       </div>
       <div class="edit" data-a style="--i:7">
-        <button class="ghost" type="button" data-go="9">Baguhin ang players</button>
-        <button class="ghost" type="button" data-go="10">Baguhin ang hosts</button>
+        <button class="ghost" type="button" data-go="10">Baguhin ang players</button>
+        <button class="ghost" type="button" data-go="11">Baguhin ang hosts</button>
       </div>
     </div>
   </section>
@@ -721,7 +770,7 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
     $('#s-tot').dataset.v=mo+ov; $('#s-tot').textContent=peso(mo+ov);
   }
   [pl,gg,hn,hg].forEach(el=>el.addEventListener('input',calc)); calc();
-  hooks[10]=()=>{ const el=$('#s-tot'); count(el,+el.dataset.v,peso,1400); };
+  hooks[11]=()=>{ const el=$('#s-tot'); count(el,+el.dataset.v,peso,1400); };
 
   /* first-visit slider nudge, so people see it moves */
   function nudge(el,to,dur){ return new Promise(res=>{ const from=+el.value, t0=performance.now(); let stop=false; const c=()=>{ if(stop) return; stop=true; cancelDemo=null; el.value=from; calc(); el.classList.remove('demo'); res(); }; cancelDemo=c;
@@ -729,9 +778,9 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
     (function f(t){ if(stop) return; const k=Math.min(1,(t-t0)/dur), e=(1-Math.cos(k*2*Math.PI))/2, v=Math.round(from+(to-from)*e); if(+el.value!==v){ el.value=v; calc(); }
       if(k<1) requestAnimationFrame(f); else c(); })(t0); }); }
   const seen={};
-  async function demo(key,list){ if(reduce||seen[key]) return; seen[key]=1; await new Promise(r=>setTimeout(r,1100)); for(const [el,to] of list){ if(idx!==(key==='pc'?8:9)) return; await nudge(el,to,1500); await new Promise(r=>setTimeout(r,180)); } }
-  hooks[8]=()=>demo('pc',[[pl,60],[gg,Math.min(+gg.max,+gg.value+30)]]);
-  hooks[9]=()=>demo('ov',[[hn,12],[hg,Math.min(+hg.max,+hg.value+20)]]);
+  async function demo(key,list){ if(reduce||seen[key]) return; seen[key]=1; await new Promise(r=>setTimeout(r,1100)); for(const [el,to] of list){ if(idx!==(key==='pc'?9:10)) return; await nudge(el,to,1500); await new Promise(r=>setTimeout(r,180)); } }
+  hooks[9]=()=>demo('pc',[[pl,60],[gg,Math.min(+gg.max,+gg.value+30)]]);
+  hooks[10]=()=>demo('ov',[[hn,12],[hg,Math.min(+hg.max,+hg.value+20)]]);
 
   /* ---------- start ---------- */
   show(idx,true);
