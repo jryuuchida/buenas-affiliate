@@ -189,6 +189,12 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .takeaway{margin-top:18px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;border-radius:20px;padding:16px 20px;background:var(--grad);color:var(--ink)}
 .takeaway span{font-weight:600}
 .takeaway b{font-family:var(--f-d);font-weight:800;font-size:clamp(1.15rem,3.4vw,1.6rem)}
+@media(max-width:700px){.dots i:nth-child(n+49){display:none}.pl-num b{font-size:clamp(2.4rem,12vw,3.4rem)}}
+.dlegend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--mute)}
+.dlegend span{display:inline-flex;align-items:center;gap:8px}
+.dlegend s{width:10px;height:10px;border-radius:50%;background:var(--ink-3);display:inline-block}
+.dlegend s.a{background:var(--orange)}
+.pl-num b.num:not(.g){color:var(--paper)}
 /* S6 for them */
 .s-them .bg{position:absolute;inset:0;z-index:-2}
 .s-them .bg img{width:100%;height:100%;object-fit:cover;opacity:.42;transform:scale(1.08);transition:transform 8s linear}
@@ -434,53 +440,29 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
     </div>
   </section>
 
-  <!-- 5 PLAYERS -->
-  <section class="slide s-players" data-say="At nandiyan na ang players. 32 million ang registered accounts, mga 10 million ang active sa legal sites. Hindi mo kailangang gumawa ng players. Naglalaro na sila.">
+  <!-- 5 PLAYERS + MINDSET -->
+  <section class="slide s-players" data-say="Nandiyan na ang players: mga 10 million ang active sa licensed sites. Sa industry na 'to, dalawa ang klase ng tao: naglalaro at hindi naglalaro. Hindi namin hinihikayat maglaro ang hindi naglalaro. Ang Buenas ay para sa mga naglalaro na. Kaya ang i-invite mo lang, 'yung mga naglalaro na.">
     <div class="glow"></div>
     <div class="in">
       <div class="pl-grid">
         <div class="stack">
           <p class="eyebrow" data-a style="--i:0">The players</p>
           <h2 class="h-l" data-a style="--i:1">Nandiyan na <span class="g">ang players.</span></h2>
-          <p class="lede" data-a style="--i:2">Hindi mo kailangang gumawa ng players. Naglalaro na sila. Ang tanong lang: saan?</p>
+          <p class="lede" data-a style="--i:2">Sa industry na 'to, 2 klase ang tao: <b style="color:var(--paper)">naglalaro</b> at <b style="color:var(--paper)">hindi naglalaro.</b> Hindi namin hinihikayat maglaro ang hindi naglalaro. Ang Buenas ay para sa mga naglalaro na, para mas maganda ang experience nila.</p>
           <div class="dots" id="dots" data-a style="--i:3" aria-hidden="true"></div>
+          <div class="dlegend" data-a style="--i:4"><span><s class="a"></s>Naglalaro: para sa kanila ang Buenas</span><span><s></s>Hindi naglalaro: hindi namin target</span></div>
         </div>
         <div class="pl-nums">
-          <div class="pl-num" data-a style="--i:4"><b class="g num" id="m32">32M+</b><span>registered online gaming accounts, January–May 2025</span></div>
-          <div class="pl-num" data-a style="--i:5"><b class="num">~10M</b><span>active players on legal platforms</span></div>
-          <p class="src" data-a style="--i:6">Source: PAGCOR data cited at the Senate Committee on Games and Amusements, 2025.</p>
+          <div class="pl-num" data-a style="--i:5"><b class="g num">~10M</b><span>active players sa licensed platforms</span></div>
+          <div class="pl-num" data-a style="--i:6"><b class="num" id="m32">32M+</b><span>registered online gaming accounts, January–May 2025</span></div>
+          <p class="src" data-a style="--i:7">Source: PAGCOR data cited at the Senate Committee on Games and Amusements, 2025.</p>
         </div>
       </div>
+      <div class="takeaway" data-a style="--i:8"><span>Kaya ang i-invite mo lang:</span><b>ang mga naglalaro na.</b></div>
     </div>
   </section>
 
-  <!-- 6 TWO KINDS -->
-  <section class="slide s-two" data-say="Sa industry na 'to, dalawa ang klase ng tao: naglalaro at hindi naglalaro. Hindi namin hinihikayat maglaro ang hindi naglalaro. Ang Buenas ay para sa mga naglalaro na, para mas maganda ang experience nila. Kaya ang i-invite mo lang, 'yung mga naglalaro na.">
-    <div class="glow"></div>
-    <div class="in">
-      <p class="eyebrow" data-a style="--i:0">The mindset</p>
-      <h2 class="h-l" data-a style="--i:1;margin-top:12px;max-width:18ch">Sa industry na 'to, <span class="g">2 klase ang tao.</span></h2>
-      <div class="two">
-        <div class="kind hot" data-a style="--i:2">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M8 10v4M6 12h4M15.5 11h.01M17.5 13h.01"/></svg></span>
-          <h3>Naglalaro</h3>
-          <div class="kn num g">~10M</div>
-          <p>active players sa licensed platforms, ayon sa PAGCOR.</p>
-          <p class="kw"><b>Para sa kanila ang Buenas.</b> Same na laro, pero mas magandang experience at may balik sa bawat laro.</p>
-        </div>
-        <div class="kind" data-a style="--i:3">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></span>
-          <h3>Hindi naglalaro</h3>
-          <div class="kn num" style="color:var(--mute)">Hindi target</div>
-          <p>Hindi namin pino-promote ang gambling sa hindi naglalaro.</p>
-          <p class="kw"><b>Hindi namin sila hinihikayat na maglaro.</b> Respetado namin ang desisyon nila.</p>
-        </div>
-      </div>
-      <div class="takeaway" data-a style="--i:4"><span>Kaya ang i-invite mo lang:</span><b>ang mga naglalaro na.</b></div>
-    </div>
-  </section>
-
-  <!-- 7 FOR THEM -->
+  <!-- 6 FOR THEM -->
   <section class="slide s-them" data-say="Kung may kakilala kang naglalaro sa casino o sa ibang online site, para sa kanila ang Buenas. Ikaw lang ang magpapakilala.">
     <div class="bg"><img src="../assets/t-2020.webp" alt=""></div>
     <div class="in center" style="text-align:center">
@@ -629,8 +611,8 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
         <div class="card total" data-a style="--i:6"><span>Total kada buwan</span><b id="s-tot">₱23,000</b><small>Example lang. Depende sa activity ng players at hosts mo.</small></div>
       </div>
       <div class="edit" data-a style="--i:7">
-        <button class="ghost" type="button" data-go="10">Baguhin ang players</button>
-        <button class="ghost" type="button" data-go="11">Baguhin ang hosts</button>
+        <button class="ghost" type="button" data-go="9">Baguhin ang players</button>
+        <button class="ghost" type="button" data-go="10">Baguhin ang hosts</button>
       </div>
     </div>
   </section>
@@ -775,7 +757,7 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
     $('#s-tot').dataset.v=mo+ov; $('#s-tot').textContent=peso(mo+ov);
   }
   [pl,gg,hn,hg].forEach(el=>el.addEventListener('input',calc)); calc();
-  hooks[11]=()=>{ const el=$('#s-tot'); count(el,+el.dataset.v,peso,1400); };
+  hooks[10]=()=>{ const el=$('#s-tot'); count(el,+el.dataset.v,peso,1400); };
 
   /* first-visit slider nudge, so people see it moves */
   function nudge(el,to,dur){ return new Promise(res=>{ const from=+el.value, t0=performance.now(); let stop=false; const c=()=>{ if(stop) return; stop=true; cancelDemo=null; el.value=from; calc(); el.classList.remove('demo'); res(); }; cancelDemo=c;
@@ -783,9 +765,9 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
     (function f(t){ if(stop) return; const k=Math.min(1,(t-t0)/dur), e=(1-Math.cos(k*2*Math.PI))/2, v=Math.round(from+(to-from)*e); if(+el.value!==v){ el.value=v; calc(); }
       if(k<1) requestAnimationFrame(f); else c(); })(t0); }); }
   const seen={};
-  async function demo(key,list){ if(reduce||seen[key]) return; seen[key]=1; await new Promise(r=>setTimeout(r,1100)); for(const [el,to] of list){ if(idx!==(key==='pc'?9:10)) return; await nudge(el,to,1500); await new Promise(r=>setTimeout(r,180)); } }
-  hooks[9]=()=>demo('pc',[[pl,60],[gg,Math.min(+gg.max,+gg.value+30)]]);
-  hooks[10]=()=>demo('ov',[[hn,12],[hg,Math.min(+hg.max,+hg.value+20)]]);
+  async function demo(key,list){ if(reduce||seen[key]) return; seen[key]=1; await new Promise(r=>setTimeout(r,1100)); for(const [el,to] of list){ if(idx!==(key==='pc'?8:9)) return; await nudge(el,to,1500); await new Promise(r=>setTimeout(r,180)); } }
+  hooks[8]=()=>demo('pc',[[pl,60],[gg,Math.min(+gg.max,+gg.value+30)]]);
+  hooks[9]=()=>demo('ov',[[hn,12],[hg,Math.min(+hg.max,+hg.value+20)]]);
 
   /* ---------- start ---------- */
   show(idx,true);
