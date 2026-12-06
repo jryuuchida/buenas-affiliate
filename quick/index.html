@@ -68,12 +68,12 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .vt{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:99px;font-size:12px;font-weight:600;color:var(--paper);text-decoration:none;background:rgba(22,16,26,.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);white-space:nowrap}
 /* ---------- scroll mode ---------- */
 html.scroll-mode,body.scroll-mode{height:auto}
-body.scroll-mode{overflow-x:hidden;overflow-y:auto}
+body.scroll-mode{overflow:visible;overscroll-behavior:auto}
 .scroll-mode .stage{position:relative;inset:auto;overflow:visible}
 .scroll-mode .slide{position:relative;inset:auto;min-height:100svh;opacity:1;visibility:visible;transform:none;filter:none;transition:none}
 .scroll-mode .slide .in{max-height:none;overflow:visible;padding-bottom:72px}
 .scroll-mode .foot{display:none}
-html.scroll-mode{overflow-x:hidden}
+html.scroll-mode{overflow-x:clip;overflow-y:visible}
 .scroll-mode .slide{min-height:auto;overflow-x:clip}
 .scroll-mode .slide .in{padding-top:clamp(96px,14vh,150px);padding-bottom:clamp(64px,10vh,120px)}
 .scroll-mode .s-cover{min-height:100svh}
