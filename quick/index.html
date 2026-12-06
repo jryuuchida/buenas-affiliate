@@ -52,18 +52,10 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .bars button i{display:block;width:100%;height:3px;border-radius:2px;background:rgba(255,255,255,.16);position:relative;overflow:hidden}
 .bars button i::after{content:"";position:absolute;inset:0;background:var(--grad);transform:scaleX(0);transform-origin:0 50%;transition:transform .6s var(--ease)}
 .bars button.done i::after,.bars button.on i::after{transform:scaleX(1)}
-.tog{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--mute);border:1px solid var(--ink-3);border-radius:99px;padding:5px 10px 5px 6px;white-space:nowrap;background:rgba(22,16,26,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.tog span.sw{width:28px;height:16px;border-radius:99px;background:var(--ink-3);position:relative;transition:background .3s}
-.tog span.sw::after{content:"";position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:var(--paper);transition:transform .3s var(--ease)}
-.tog[aria-pressed=true] span.sw{background:var(--orange)}
-.tog[aria-pressed=true] span.sw::after{transform:translateX(12px)}
 
 .foot{position:fixed;inset:auto 0 0;z-index:30;padding:0 max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 14px) max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none}
 .foot>*{pointer-events:auto}
-.say{max-width:640px;width:100%;display:flex;gap:10px;align-items:flex-start;background:rgba(46,36,46,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:16px;padding:10px 14px;box-shadow:inset 0 0 0 1px rgba(247,148,29,.35);font-size:14px;line-height:1.4;transition:opacity .4s,transform .4s var(--ease)}
-.say b{font-family:var(--f-d);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);white-space:nowrap;padding-top:2px}
-.say.swap{opacity:0;transform:translateY(6px)}
-@media(max-width:700px){.say{cursor:pointer}.say span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.say.open span{-webkit-line-clamp:unset;display:block}.slide .in{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 128px)}}
+.foot::before{content:"";position:absolute;inset:-28px 0 0;background:linear-gradient(0deg,var(--ink) 50%,rgba(22,16,26,0));z-index:-1;pointer-events:none}
 .nav{display:flex;align-items:center;gap:10px}
 .nav .count{font-size:12px;color:var(--mute);min-width:52px;text-align:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:99px;font-family:var(--f-d);font-weight:600;font-size:15px;transition:transform .2s,opacity .3s,background .3s}
@@ -78,9 +70,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .slide{position:absolute;inset:0;display:flex;opacity:0;visibility:hidden;transform:translateX(6%) scale(.98);filter:blur(6px);transition:opacity .7s var(--ease),transform .9s var(--ease),filter .7s var(--ease),visibility 0s .9s}
 .slide.prev{transform:translateX(-6%) scale(.98)}
 .slide.on{opacity:1;visibility:visible;transform:none;filter:none;transition:opacity .7s var(--ease) .12s,transform .9s var(--ease) .12s,filter .7s var(--ease) .12s,visibility 0s}
-.slide .in{margin:auto;width:100%;max-width:1120px;max-height:100%;overflow-y:auto;overflow-x:hidden;padding:calc(env(safe-area-inset-top,0px) + 64px) max(20px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 150px) var(--side);scrollbar-width:none}
+.slide .in{margin:auto;width:100%;max-width:1120px;max-height:100%;overflow-y:auto;overflow-x:hidden;padding:calc(env(safe-area-inset-top,0px) + 64px) max(20px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 100px) var(--side);scrollbar-width:none}
 .slide .in::-webkit-scrollbar{display:none}
-.say-off .slide .in{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 96px)}
 .glow{position:absolute;inset:0;pointer-events:none;z-index:-1}
 /* element entrance: [data-a] staggers in when its slide is on */
 [data-a]{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform 1s var(--ease)}
@@ -367,13 +358,12 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
 <header class="top">
   <img class="logo" src="../assets/logo.webp" alt="Buenas">
   <nav class="bars" id="bars" aria-label="Slides"></nav>
-  <button class="tog" id="tog" type="button" aria-pressed="true" title="Show or hide the lines to say"><span class="sw"></span>Presenter</button>
 </header>
 
 <main class="stage" id="stage">
 
   <!-- 1 COVER -->
-  <section class="slide s-cover" data-say="Bigyan mo lang ako ng 5 minutes. Ipapakita ko kung paano ka pwedeng kumita sa online gaming industry, legit at walang puhunan.">
+  <section class="slide s-cover">
     <div class="glow"></div>
     <div class="in">
       <img class="cover-mark" data-a style="--i:0" src="../assets/mark.webp" alt="">
@@ -389,7 +379,7 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
   </section>
 
   <!-- 2 WHO -->
-  <section class="slide s-who" data-say="Ito ang Buenas. Online casino na licensed ng PAGCOR. Ang pinagkaiba namin: sa bawat laro, laging may balik sa player.">
+  <section class="slide s-who">
     <div class="glow"></div>
     <div class="in center" style="text-align:center">
       <p class="eyebrow" data-a style="--i:0">Who is Buenas?</p>
@@ -404,7 +394,7 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
   </section>
 
   <!-- 3 MARKET -->
-  <section class="slide s-market" data-say="Ganito kalaki ang gaming industry sa Pilipinas: 396 billion pesos noong 2025. 'Yan ang GGR, ang natitira sa lahat ng taya pagkatapos bayaran ang winnings.">
+  <section class="slide s-market">
     <div class="glow"></div>
     <div class="in center" style="text-align:center">
       <p class="eyebrow" data-a style="--i:0">The market</p>
@@ -417,7 +407,7 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
   </section>
 
   <!-- 4 ONLINE -->
-  <section class="slide" data-say="Tingnan mo 'yung kulay orange: 'yan ang online. Noong 2022, 14% lang. Ngayong 2025, lagpas kalahati na. Online na naglalaro ang tao.">
+  <section class="slide">
     <div class="in">
       <p class="eyebrow" data-a style="--i:0">Online is taking over</p>
       <h2 class="h-l" data-a style="--i:1;margin-top:12px;max-width:18ch">Lagpas kalahati na, <span class="g">online.</span></h2>
@@ -441,7 +431,7 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
   </section>
 
   <!-- 5 PLAYERS -->
-  <section class="slide s-players" data-say="At nandiyan na ang players. Mga 10 million ang active sa licensed sites, at lagpas 32 million ang registered accounts. Naglalaro na sila. Ang tanong lang, saan.">
+  <section class="slide s-players">
     <div class="glow"></div>
     <div class="in">
       <div class="pl-grid">
@@ -460,7 +450,7 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
   </section>
 
   <!-- 6 FOR THEM -->
-  <section class="slide s-them" data-say="Hindi kami gumagawa ng bagong players. Ang ginagawa namin, binibigyan namin ng mas magandang lugar ang mga naglalaro na, sa casino man o sa ibang site. Kaya ang i-invite mo, 'yung mga kakilala mong naglalaro na.">
+  <section class="slide s-them">
     <div class="bg"><img src="../assets/t-2020.webp" alt=""></div>
     <div class="in center" style="text-align:center">
       <p class="eyebrow" data-a style="--i:0">The product</p>
@@ -477,7 +467,7 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
   </section>
 
   <!-- 7 JOURNEY -->
-  <section class="slide" data-say="Ito ang experience ng player mo. Pag-deposit pa lang, may bonus na. Habang naglalaro, nag-iipon ng Buenas Coins. Every week, may cashback. Kaya sila bumabalik.">
+  <section class="slide">
     <div class="in">
       <p class="eyebrow" data-a style="--i:0">The player experience</p>
       <h2 class="h-l" data-a style="--i:1;margin-top:12px;max-width:20ch">Sa bawat step, <span class="g">may balik.</span></h2>
@@ -493,7 +483,7 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
   </section>
 
   <!-- 8 TWO WAYS -->
-  <section class="slide" data-say="Dalawa ang paraan para kumita. Una, Player Commission: 25% ngayong Christmas, every week. Pangalawa, Host Override: hanggang 5% pa, every month, kapag nag-invite ka ng ibang host.">
+  <section class="slide">
     <div class="in">
       <p class="eyebrow" data-a style="--i:0">How you earn</p>
       <h2 class="h-l" data-a style="--i:1;margin-top:12px">2 ways to earn.</h2>
@@ -515,7 +505,7 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
   </section>
 
   <!-- 9 PLAYER COMMISSION -->
-  <section class="slide" id="sl-pc" data-say="Subukan natin. Ilang players kaya ang ma-invite mo? I-slide mo. Example lang 'to: pwedeng isang high-roller, pwedeng maraming small players.">
+  <section class="slide" id="sl-pc">
     <div class="in">
       <div class="calc-grid">
         <div class="stack">
@@ -554,7 +544,7 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
   </section>
 
   <!-- 10 HOST OVERRIDE -->
-  <section class="slide" id="sl-ov" data-say="Pangalawa: mag-invite ka rin ng ibang gustong maging host. Mas maraming active hosts, mas mataas ang tier at rate mo, hanggang 5% every month. At buo pa rin ang commission nila.">
+  <section class="slide" id="sl-ov">
     <div class="in">
       <div class="calc-grid">
         <div class="stack">
@@ -597,7 +587,7 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
   </section>
 
   <!-- 11 COMBINED -->
-  <section class="slide" id="sl-sum" data-say="Kapag pinagsama mo ang dalawa, ito ang possible mong kita kada buwan. Example lang ito, gamit ang numbers na pinili natin kanina.">
+  <section class="slide" id="sl-sum">
     <div class="in">
       <p class="eyebrow" data-a style="--i:0">Both ways, together</p>
       <h2 class="h-l" data-a style="--i:1;margin-top:12px;max-width:20ch">Pag pinagsama, <span class="g">ito ang kita mo kada buwan.</span></h2>
@@ -616,7 +606,7 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
   </section>
 
   <!-- 12 FAQ -->
-  <section class="slide" data-say="Ito ang madalas itanong. I-tap mo lang ang tanong para makita ang sagot.">
+  <section class="slide">
     <div class="in">
       <p class="eyebrow" data-a style="--i:0">Mga madalas itanong</p>
       <h2 class="h-l" data-a style="--i:1;margin-top:12px">May tanong ka?</h2>
@@ -632,7 +622,7 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
   </section>
 
   <!-- 13 CTA -->
-  <section class="slide s-end" data-say="'Yan lang. Kung ready ka na, ako na ang tutulong sa'yo mag-sign up ngayon.">
+  <section class="slide s-end">
     <div class="glow"></div>
     <div class="in center" style="text-align:center">
       <img class="cover-mark" data-a style="--i:0;margin:0 auto 24px" src="../assets/mark.webp" alt="">
@@ -651,7 +641,6 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
 </main>
 
 <div class="foot">
-  <div class="say" id="say"><b>Sabihin mo</b><span id="say-t"></span></div>
   <div class="nav">
     <button class="btn btn-prev" id="prev" type="button" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
     <span class="count num" id="count">1 / 13</span>
@@ -682,14 +671,6 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
   let idx=0;
   const h=parseInt((location.hash||'').replace('#',''),10); if(h>=1&&h<=N) idx=h-1;
 
-  /* presenter lines */
-  const tog=$('#tog'); let sayOn=true;
-  try{ const v=localStorage.getItem('buenasSay'); if(v==='0') sayOn=false }catch(e){}
-  function applySay(){ tog.setAttribute('aria-pressed',String(sayOn)); $('#say').hidden=!sayOn; document.body.classList.toggle('say-off',!sayOn); }
-  $('#say').addEventListener('click',()=>$('#say').classList.toggle('open'));
-  tog.onclick=()=>{ sayOn=!sayOn; try{localStorage.setItem('buenasSay',sayOn?'1':'0')}catch(e){}; applySay(); };
-  applySay();
-
   const hooks={}; let cancelDemo=null;
   function show(i,force){
     if(i<0||i>=N) return;
@@ -703,8 +684,6 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
     $('#prev').disabled=i===0;
     $('#next').disabled=i===N-1;
     $('#next-t').textContent=i===0?'Start':'Next';
-    const say=$('#say'); say.classList.add('swap'); say.classList.remove('open');
-    setTimeout(()=>{ $('#say-t').textContent=slides[i].dataset.say||''; say.classList.remove('swap'); },180);
     const inn=slides[i].querySelector('.in'); if(inn) inn.scrollTop=0;
     try{ history.replaceState(null,'','#'+(i+1)) }catch(e){}
     if(hooks[i]) hooks[i]();
