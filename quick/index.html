@@ -65,6 +65,20 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .btn[disabled]{opacity:.3;pointer-events:none}
 .btn svg{width:18px;height:18px}
 
+.vt{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:99px;font-size:12px;font-weight:600;color:var(--paper);text-decoration:none;background:rgba(22,16,26,.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);white-space:nowrap}
+/* ---------- scroll mode ---------- */
+html.scroll-mode,body.scroll-mode{height:auto}
+body.scroll-mode{overflow-x:hidden;overflow-y:auto}
+.scroll-mode .stage{position:relative;inset:auto;overflow:visible}
+.scroll-mode .slide{position:relative;inset:auto;min-height:100svh;opacity:1;visibility:visible;transform:none;filter:none;transition:none}
+.scroll-mode .slide .in{max-height:none;overflow:visible;padding-bottom:72px}
+.scroll-mode .foot{display:none}
+html.scroll-mode{overflow-x:hidden}
+.scroll-mode .slide{min-height:auto;overflow-x:clip}
+.scroll-mode .slide .in{padding-top:clamp(96px,14vh,150px);padding-bottom:clamp(64px,10vh,120px)}
+.scroll-mode .s-cover{min-height:100svh}
+.scroll-mode .s-cover .in{padding-bottom:64px}
+.scroll-mode .slide+.slide::before{content:"";position:absolute;top:0;left:50%;width:min(1120px,90%);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent)}
 /* ---------- stage & slides ---------- */
 .stage{position:fixed;inset:0;overflow:hidden}
 .slide{position:absolute;inset:0;display:flex;opacity:0;visibility:hidden;transform:translateX(6%) scale(.98);filter:blur(6px);transition:opacity .7s var(--ease),transform .9s var(--ease),filter .7s var(--ease),visibility 0s .9s}
@@ -358,6 +372,7 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
 <header class="top">
   <img class="logo" src="../assets/logo.webp" alt="Buenas">
   <nav class="bars" id="bars" aria-label="Slides"></nav>
+  <a class="vt" id="vt" href="?view=scroll">Scroll view</a>
 </header>
 
 <main class="stage" id="stage">
@@ -655,12 +670,16 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const RATE=0.25; /* Christmas promo. Regular Player Commission is 0.20 */
   try{ if('scrollRestoration' in history) history.scrollRestoration='manual' }catch(e){}
+  const SCROLL=new URLSearchParams(location.search).get('view')==='scroll';
+  if(SCROLL){ document.documentElement.classList.add('scroll-mode'); document.body.classList.add('scroll-mode'); }
+  const vt=document.getElementById('vt');
+  if(SCROLL){ vt.textContent='Slide view'; vt.href=location.pathname; } else { vt.textContent='Scroll view'; vt.href=location.pathname+'?view=scroll'; }
 
   /* ---------- age gate ---------- */
   const gate=$('#gate'); let ok=false;
   try{ ok=sessionStorage.getItem('buenas21')==='1' }catch(e){}
   if(ok) gate.hidden=true;
-  $('#gate-yes').onclick=()=>{ gate.hidden=true; try{sessionStorage.setItem('buenas21','1')}catch(e){}; slides.forEach(s=>s.classList.remove('on')); requestAnimationFrame(()=>requestAnimationFrame(()=>show(idx,true))); };
+  $('#gate-yes').onclick=()=>{ gate.hidden=true; try{sessionStorage.setItem('buenas21','1')}catch(e){}; if(SCROLL){ window.scrollTo(0,0); startScroll(); return; } slides.forEach(s=>s.classList.remove('on')); requestAnimationFrame(()=>requestAnimationFrame(()=>show(idx,true))); };
   $('#gate-no').onclick=()=>{ $('#gate-msg').hidden=false; $('#gate-btns').hidden=true; };
 
   /* ---------- deck ---------- */
@@ -674,6 +693,7 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
   const hooks={}; let cancelDemo=null;
   function show(i,force){
     if(i<0||i>=N) return;
+    if(SCROLL){ slides[i].scrollIntoView({behavior:reduce?'auto':'smooth'}); return; }
     if(cancelDemo) cancelDemo();
     if(i===idx && !force && slides[i].classList.contains('on')) return;
     const back=i<idx;
@@ -692,7 +712,7 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
   $('#next').onclick=()=>show(idx+1);
   $$('[data-go]').forEach(b=>b.onclick=()=>show(+b.dataset.go-1));
   document.addEventListener('keydown',e=>{
-    if(!gate.hidden) return;
+    if(!gate.hidden||SCROLL) return;
     const t=e.target; if(t&&(t.tagName==='INPUT'||t.tagName==='SUMMARY')) return;
     if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&t===document.body)){ e.preventDefault(); show(idx+1); }
     if(e.key==='ArrowLeft'||e.key==='PageUp'){ e.preventDefault(); show(idx-1); }
@@ -700,7 +720,7 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
   /* swipe (ignored on sliders and while scrolling vertically) */
   let sx=0, sy=0, st=0, skip=false;
   $('#stage').addEventListener('touchstart',e=>{ const t=e.touches[0]; sx=t.clientX; sy=t.clientY; st=Date.now(); skip=!!e.target.closest('input,details,summary'); },{passive:true});
-  $('#stage').addEventListener('touchend',e=>{ if(skip) return; const t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy;
+  $('#stage').addEventListener('touchend',e=>{ if(skip||SCROLL) return; const t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy;
     if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.4 && Date.now()-st<700){ show(idx+(dx<0?1:-1)); } },{passive:true});
 
   /* ---------- counters ---------- */
@@ -745,8 +765,21 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
   hooks[8]=()=>demo('pc',[[pl,60],[gg,Math.min(+gg.max,+gg.value+30)]]);
   hooks[9]=()=>demo('ov',[[hn,12],[hg,Math.min(+hg.max,+hg.value+20)]]);
 
+  /* ---------- scroll mode: sections reveal as they enter ---------- */
+  let scrollStarted=false;
+  function startScroll(){
+    if(scrollStarted) return; scrollStarted=true;
+    const ran={};
+    if(!('IntersectionObserver' in window)){ slides.forEach(s=>s.classList.add('on')); return; }
+    const reveal=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('on'); reveal.unobserve(e.target); } }),{threshold:.18});
+    const cur=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; const i=slides.indexOf(e.target); idx=i;
+      bbs.forEach((b,k)=>{ b.classList.toggle('on',k===i); b.classList.toggle('done',k<i); });
+      if(!ran[i]&&hooks[i]){ ran[i]=1; setTimeout(()=>hooks[i](),250); } }),{rootMargin:'-45% 0px -50% 0px'});
+    slides.forEach(s=>{ reveal.observe(s); cur.observe(s); });
+  }
+
   /* ---------- start ---------- */
-  show(idx,true);
+  if(SCROLL){ if(gate.hidden) startScroll(); } else show(idx,true);
 })();
 </script>
 </body>
