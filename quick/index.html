@@ -220,8 +220,8 @@ html.scroll-mode{overflow-x:clip;overflow-y:visible}
 .slide.on .journey::before{transform:scaleX(1);transition-delay:.5s}
 .jstep{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;position:relative}
 .jstep .ic{width:116px;height:116px;border-radius:28px;background:var(--ink-1);box-shadow:inset 0 0 0 1px var(--ink-3),0 20px 40px -24px rgba(0,0,0,.8);display:grid;place-items:center;padding:12px}
-.jstep .ic img{max-width:100%;max-height:100%;object-fit:contain}
-.jstep .ic.two{grid-template-columns:1fr 1fr;gap:2px;padding:10px}
+.jstep .ic img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+.jstep .ic.two{grid-template-columns:1fr 1fr;gap:2px;padding:10px;margin-top:0}
 .jstep .ic svg{width:48px;height:48px}
 .jstep .k{font-family:var(--f-d);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--orange)}
 .jstep .tx{display:flex;flex-direction:column;gap:3px;align-items:inherit}
@@ -347,10 +347,182 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
 .rg{background:#fff;border-radius:12px;padding:8px 12px;width:min(340px,100%);margin:30px auto 0}
 .fine{font-size:11px;color:var(--dim);max-width:62ch;margin:12px auto 0}
 
+/* ================= SCROLL VIEW: flow, triggers and key-point motion ================= */
+img{height:auto}
+.prog,.amb,.cue{display:none}
+.scroll-mode .bars{display:none}
+.scroll-mode .prog{display:block;flex:1;max-width:520px;margin-left:auto;height:3px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden}
+.scroll-mode .prog i{display:block;height:100%;background:var(--grad);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+/* one continuous ambient glow instead of a glow per section */
+.scroll-mode .glow{display:none}
+.scroll-mode .slide+.slide::before{display:none}
+.scroll-mode .stage{z-index:1}
+.scroll-mode .amb{display:block;position:fixed;inset:0 0 auto 0;height:100vh;height:100lvh;z-index:0;pointer-events:none}
+.scroll-mode .amb i{position:absolute;inset:0}
+.scroll-mode .amb i:nth-child(1){background:radial-gradient(70% 50% at 78% 22%,rgba(247,148,29,.26),transparent 70%),radial-gradient(60% 40% at 8% 96%,rgba(255,42,0,.14),transparent 70%)}
+.scroll-mode .amb i:nth-child(2){opacity:0;background:radial-gradient(70% 48% at 18% 34%,rgba(255,215,0,.13),transparent 70%),radial-gradient(64% 44% at 92% 82%,rgba(247,148,29,.2),transparent 70%)}
+/* rhythm: statements own a screen, the rest breathe evenly */
+.scroll-mode .slide .in{padding-top:clamp(88px,13vh,140px);padding-bottom:clamp(72px,11vh,130px)}
+.scroll-mode .s-who,.scroll-mode .s-market,.scroll-mode .s-them,.scroll-mode .s-end{min-height:100vh;min-height:100svh}
+.scroll-mode .s-players{min-height:86vh;min-height:86svh}
+.scroll-mode .s-cover .in{padding-bottom:84px}
+.scroll-mode .s-them .bg{overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent,#000 24%,#000 72%,transparent);mask-image:linear-gradient(180deg,transparent,#000 24%,#000 72%,transparent)}
+.scroll-mode .s-them .bg img{transform:scale(1.04);transition:none}
+.scroll-mode input[type=range]{touch-action:pan-y}
+
+/* reveal each element when it is on sight */
+.scroll-mode [data-a]{opacity:0;transform:translate3d(0,28px,0);transition:opacity .7s var(--ease),transform .9s var(--ease)}
+.scroll-mode [data-a].go{opacity:1;transform:none;transition-delay:calc(var(--d,0) * 80ms)}
+.scroll-mode .now,.scroll-mode .now *,.scroll-mode .now::before,.scroll-mode .now::after,.scroll-mode .now *::before,.scroll-mode .now *::after{transition:none!important}
+.scroll-mode .rg,.scroll-mode .fine{opacity:1!important;transform:none!important}
+
+/* 1 cover: scroll cue */
+.scroll-mode .cue{display:flex;position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);justify-content:center;align-items:center;gap:8px;font-family:var(--f-d);font-weight:600;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);opacity:0;transition:opacity .6s 1.6s;pointer-events:none}
+.scroll-mode.ready .cue{opacity:1}
+.scroll-mode.scrolled .cue{opacity:0;transition-delay:0s}
+.cue svg{width:16px;height:16px;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,5px,0)}}
+
+/* 2 who: the licence lands like a stamp */
+.scroll-mode [data-g=stamp] .pg{position:relative}
+.scroll-mode [data-g=stamp].play .pg{animation:stamp .7s cubic-bezier(.3,1.5,.5,1) .3s both}
+.scroll-mode [data-g=stamp].play .pg::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--gold);animation:ring .9s ease-out .7s both}
+@keyframes stamp{0%{transform:scale(2.4) rotate(-20deg);opacity:0}55%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes ring{0%{transform:scale(.8);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+
+/* 3 market: number grows, then the formula reads left to right */
+.scroll-mode #m396:not(.go){transform:translate3d(0,28px,0) scale(.84)}
+.scroll-mode #m396{transition:opacity .7s var(--ease),transform 1.5s var(--ease)}
+.scroll-mode #m396~div .up{opacity:0;transform:scale(.6);transition:opacity .3s 1.5s,transform .6s cubic-bezier(.3,1.6,.5,1) 1.5s}
+.scroll-mode #m396.go~div .up{opacity:1;transform:none}
+.scroll-mode [data-g=formula]>*{opacity:0;transform:translate3d(-12px,0,0);transition:opacity .45s var(--ease),transform .6s var(--ease)}
+.scroll-mode [data-g=formula].go>*{opacity:1;transform:none}
+.scroll-mode [data-g=formula].go>:nth-child(1){transition-delay:.2s}
+.scroll-mode [data-g=formula].go>:nth-child(2){transition-delay:.5s}
+.scroll-mode [data-g=formula].go>:nth-child(3){transition-delay:.65s}
+.scroll-mode [data-g=formula].go>:nth-child(4){transition-delay:.95s}
+.scroll-mode [data-g=formula]>.eq{transform:scale(.4)}
+.scroll-mode [data-g=formula].go>.eq{transition:opacity .3s 1.1s,transform .7s cubic-bezier(.3,1.7,.5,1) 1.1s}
+
+/* 4 chart: totals rise year by year, then online pours into the bars */
+.scroll-mode .col:nth-child(n+4) .bar{background:#4A3B48}
+.scroll-mode .chart .bar .onl{transform-origin:50% 0;transition:transform 1s cubic-bezier(.45,0,.2,1)}
+.scroll-mode .chart .bar .land{background:transparent}
+.scroll-mode .chart.go .bar{transform:scaleY(1);transition-delay:calc(var(--i) * .17s)}
+.scroll-mode .chart.go .lab{opacity:1;transition-delay:calc(.45s + var(--i) * .17s)}
+.scroll-mode .chart.go .bar .onl{transform:scaleY(1);transition-delay:calc(1.75s + (var(--i) - 3) * .3s)}
+.scroll-mode .chart.go .lab .sh{opacity:1;transition-delay:calc(1.75s + (var(--i) - 3) * .3s)}
+.scroll-mode .yrs.gr span{opacity:0;transform:translate3d(0,6px,0);transition:opacity .4s,transform .5s var(--ease)}
+.scroll-mode .chart.go~.gr span{opacity:1;transform:none}
+.scroll-mode .chart.go~.gr span:nth-child(2){transition-delay:.72s}
+.scroll-mode .chart.go~.gr span:nth-child(3){transition-delay:.89s}
+.scroll-mode .chart.go~.gr span:nth-child(4){transition-delay:1.06s}
+.scroll-mode .chart.go~.gr span:nth-child(5){transition-delay:1.23s}
+.scroll-mode .chart.go~.gr span:nth-child(6){transition-delay:1.4s}
+.scroll-mode .chart.go~.gr span:nth-child(7){transition-delay:1.57s}
+.scroll-mode .eras span{opacity:.3;transition:opacity .5s}
+.scroll-mode .chart.go~.eras span{opacity:1}
+.scroll-mode .chart.go~.eras span:nth-child(1){transition-delay:.1s}
+.scroll-mode .chart.go~.eras span:nth-child(2){transition-delay:.35s}
+.scroll-mode .chart.go~.eras span:nth-child(3){transition-delay:.7s}
+.scroll-mode .chart.go~.eras span:nth-child(4){transition-delay:1.9s}
+.scroll-mode .hitw{display:inline-block}
+.scroll-mode .hit .hitw{animation:hit .9s var(--ease)}
+.scroll-mode .hit .col.last .sh{animation:pop .7s cubic-bezier(.3,1.7,.5,1)}
+@keyframes hit{0%{transform:none}35%{transform:scale(1.14)}100%{transform:none}}
+@keyframes pop{0%{transform:none}40%{transform:scale(1.5)}100%{transform:none}}
+
+/* 6 positioning: existing players move over to Buenas */
+.scroll-mode [data-g=from]{opacity:1;transform:none}
+.scroll-mode [data-g=from] .src-c{opacity:0;transform:translate3d(0,14px,0);transition:opacity .5s var(--ease),transform .7s var(--ease)}
+.scroll-mode [data-g=from].go .src-c{opacity:1;transform:none}
+.scroll-mode [data-g=from].go .src-c:nth-child(2){transition-delay:.15s}
+.scroll-mode [data-g=from] .arrow{width:52px;transform:scaleX(0);transform-origin:0 50%;transition:transform .6s var(--ease) .6s}
+.scroll-mode [data-g=from].go .arrow{transform:none}
+.scroll-mode [data-g=from] .to{opacity:0;transform:scale(.6);transition:opacity .3s 1.05s,transform .7s cubic-bezier(.3,1.7,.5,1) 1.05s}
+.scroll-mode [data-g=from].go .to{opacity:1;transform:none}
+.scroll-mode [data-g=from] .arrow::before{content:"";position:absolute;left:0;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--gold);opacity:0}
+.scroll-mode [data-g=from].play .arrow::before{animation:flow .8s ease-in 1.7s 3}
+.scroll-mode [data-g=from].play .to{animation:land .8s ease-out 2.45s 3}
+@keyframes flow{0%{transform:translate3d(-8px,0,0);opacity:0}25%{opacity:1}100%{transform:translate3d(46px,0,0);opacity:0}}
+@keyframes land{0%{transform:none}30%{transform:scale(1.09)}100%{transform:none}}
+
+/* 7 journey: each step lights up as you reach it, with something back on every one */
+.scroll-mode .journey::before{display:none}
+.scroll-mode .jstep .ic{position:relative;transform:scale(.8);transition:transform .7s cubic-bezier(.3,1.5,.5,1);transition-delay:calc(var(--d,0) * 80ms + .08s)}
+.scroll-mode .jstep.go .ic{transform:none}
+.scroll-mode .jstep:not(:last-child)::after{content:"";position:absolute;left:calc(50% + 58px);top:57px;height:2px;width:calc(100% - 104px);background:var(--grad);transform:scaleX(0);transform-origin:0 0;transition:transform .5s var(--ease);transition-delay:calc(var(--d,0) * 80ms + .45s)}
+.scroll-mode .journey .jstep.go::after{transform:none}
+.scroll-mode .jstep:not(:first-child) .ic::after{content:"+";position:absolute;top:-7px;right:-7px;width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--ink);font:800 16px/24px var(--f-d);text-align:center;box-shadow:0 4px 10px -2px rgba(0,0,0,.6);transform:scale(0);transition:transform .5s cubic-bezier(.3,1.8,.5,1);transition-delay:calc(var(--d,0) * 80ms + .6s)}
+.scroll-mode .jstep.go .ic::after{transform:none}
+@media(max-width:900px){
+  .scroll-mode .jstep:not(:last-child)::after{left:43px;top:calc(100% - 8px);width:2px;height:16px;background:var(--orange);transform:scaleY(0)}
+}
+
+/* 9 player commission: the promo swap plays when the headline is on sight */
+.scroll-mode [data-g=swap].go .swap .old{font-size:.55em;color:var(--dim)}
+.scroll-mode [data-g=swap].go .swap .old::after{transform:rotate(-9deg) scaleX(1)}
+.scroll-mode [data-g=swap].go .swap .new{max-width:3.4em;opacity:1;transform:none}
+.scroll-mode .swap .new{position:relative}
+.scroll-mode [data-g=swap].play .swap .new::after{content:"";position:absolute;inset:-.06em -.12em;border-radius:.3em;border:2px solid var(--gold);animation:ring2 .9s ease-out 1.7s both}
+@keyframes ring2{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+.scroll-mode .xmas{transition-delay:.35s}
+.scroll-mode .xmas.go{opacity:1;transform:none}
+.scroll-mode .xmas.play svg.gift{animation:wig 1.1s ease-in-out 1.1s 2}
+.scroll-mode .xmas:not(.go) .snow i{animation-play-state:paused}
+.scroll-mode .xr.play{animation:pop .6s cubic-bezier(.3,1.7,.5,1) 2}
+
+/* 10 host override: the ladder is climbed */
+.scroll-mode .ladder.go .rung .blk{transform:scaleY(1);transition-delay:calc(var(--i) * .14s)}
+.scroll-mode .ladder:not(.go) .rung img,.scroll-mode .ladder:not(.go) .rung .nm{opacity:0}
+.scroll-mode .ladder .rung .nm{transition:opacity .4s,color .3s;transition-delay:calc(.6s + var(--i) * .14s),0s}
+.scroll-mode .ladder.play .rung img{animation:gemIn .6s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(.5s + var(--i) * .14s)}
+@keyframes gemIn{0%{opacity:0;transform:translate3d(0,-24px,0) scale(.6)}}
+.scroll-mode .arrow-up i{transform:scaleX(0);transform-origin:0 50%;transition:transform 1.3s var(--ease) 1.4s}
+.scroll-mode .ladder.go+.arrow-up i{transform:none}
+
+/* 11 combined: one plus one, then the total lands */
+.scroll-mode .sum .op:not(.go){transform:scale(.3)}
+.scroll-mode .sum .op{transition:opacity .4s,transform .6s cubic-bezier(.3,1.7,.5,1)}
+.scroll-mode .sum .total{position:relative;overflow:hidden}
+.scroll-mode .sum .total:not(.go){transform:translate3d(0,28px,0) scale(.9)}
+.scroll-mode .sum .total::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:translate3d(-140%,0,0) skewX(-18deg);pointer-events:none}
+.scroll-mode .sum .total.shine::after{animation:shine 1.1s ease-out both}
+@keyframes shine{0%{transform:translate3d(-140%,0,0) skewX(-18deg)}100%{transform:translate3d(340%,0,0) skewX(-18deg)}}
+
+/* 12 FAQ: answers open smoothly */
+.scroll-mode{interpolate-size:allow-keywords}
+.scroll-mode .faq details::details-content{block-size:0;overflow:hidden;transition:block-size .35s var(--ease),content-visibility .35s allow-discrete}
+.scroll-mode .faq details[open]::details-content{block-size:auto}
+.scroll-mode .faq details[open] .a{animation:faqIn .45s var(--ease)}
+@keyframes faqIn{0%{opacity:0;transform:translate3d(0,-6px,0)}}
+
+/* 13 CTA: the recap ticks off like a checklist */
+.scroll-mode .s-end .h-xl:not(.go){transform:translate3d(0,28px,0) scale(.9)}
+.scroll-mode .recap div{position:relative;padding-right:48px}
+.scroll-mode .recap div::after{content:"";position:absolute;right:14px;top:16px;width:22px;height:22px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316101A' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 12.5l4.3 4.3L18.5 8'/%3E%3C/svg%3E") center/13px no-repeat;transform:scale(0);transition:transform .5s cubic-bezier(.3,1.8,.5,1);transition-delay:calc(var(--d,0) * 80ms + .55s)}
+.scroll-mode .recap div.go::after{transform:none}
+
+/* tied to scroll position, where the browser supports it (others get the triggered version above) */
+@supports (animation-timeline:scroll()){
+  .scroll-mode .prog i{animation:prog 1ms linear both;animation-timeline:scroll(root block)}
+  .scroll-mode .amb i:nth-child(1){animation:ambA 1ms linear both;animation-timeline:scroll(root block)}
+  .scroll-mode .amb i:nth-child(2){animation:ambB 1ms linear both;animation-timeline:scroll(root block)}
+  .scroll-mode .s-cover .in{animation:coverOut 1ms linear both;animation-timeline:view();animation-range:exit 8% exit 92%}
+  .scroll-mode .s-them .bg img{animation:par 1ms linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+}
+@keyframes prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes ambA{0%{opacity:1}22%{opacity:.25}45%{opacity:.9}70%{opacity:.3}100%{opacity:1}}
+@keyframes ambB{0%{opacity:0}22%{opacity:1}45%{opacity:.2}70%{opacity:1}100%{opacity:.35}}
+@keyframes coverOut{to{opacity:0;transform:translate3d(0,-40px,0) scale(.97)}}
+@keyframes par{from{transform:translate3d(0,-5%,0) scale(1.16)}to{transform:translate3d(0,5%,0) scale(1.16)}}
+
 @media (prefers-reduced-motion:reduce){
   .slide,.slide.on,[data-a],.slide.on [data-a],.bar,.bar .onl,.lab,.lab .sh,.dots i,.rung .blk,.journey::before,.swap *,.xmas{transition:none!important;animation:none!important}
   .slide{transform:none;filter:none}
   .snow{display:none}
+  .scroll-mode *,.scroll-mode *::before,.scroll-mode *::after{transition:none!important;animation:none!important}
+  @supports (animation-timeline:scroll()){ .scroll-mode .prog i{animation:prog 1ms linear both!important;animation-timeline:scroll(root block)!important} }
 }
 </style>
 </head>
@@ -358,7 +530,7 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
 
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-h">
   <div class="gate-card">
-    <img src="../assets/mark.webp" alt="Buenas">
+    <img src="../assets/mark.webp" alt="Buenas" width="256" height="176" decoding="async">
     <h2 id="gate-h">This presentation is for 21 years old and above.</h2>
     <p>Tungkol ito sa Buenas Affiliate Program ng isang online casino na licensed ng PAGCOR.</p>
     <div class="gate-btns" id="gate-btns">
@@ -370,10 +542,13 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
 </div>
 
 <header class="top">
-  <img class="logo" src="../assets/logo.webp" alt="Buenas">
+  <img class="logo" src="../assets/logo.webp" alt="Buenas" width="900" height="107" decoding="async">
   <nav class="bars" id="bars" aria-label="Slides"></nav>
+  <div class="prog" aria-hidden="true"><i></i></div>
   <a class="vt" id="vt" href="?view=scroll">Scroll view</a>
 </header>
+
+<div class="amb" aria-hidden="true"><i></i><i></i></div>
 
 <main class="stage" id="stage">
 
@@ -381,16 +556,17 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
   <section class="slide s-cover">
     <div class="glow"></div>
     <div class="in">
-      <img class="cover-mark" data-a style="--i:0" src="../assets/mark.webp" alt="">
+      <img class="cover-mark" data-a style="--i:0" src="../assets/mark.webp" alt="" width="256" height="176" decoding="async">
       <p class="eyebrow" data-a style="--i:1">Buenas Affiliate Program</p>
       <h1 class="h-xl" data-a style="--i:2;margin-top:14px">Kumita sa isang<br><span class="g">₱396B</span> industry.</h1>
       <p class="lede" data-a style="--i:3;margin-top:22px">Walang puhunan. Walang quota. Legit, at kaya mong simulan gamit ang phone mo.</p>
       <div class="chips" data-a style="--i:4;margin-top:28px">
-        <span class="chip"><img src="../assets/pagcor.webp" alt="">Licensed by PAGCOR</span>
+        <span class="chip"><img src="../assets/pagcor.webp" alt="" width="386" height="400" decoding="async">Licensed by PAGCOR</span>
         <span class="chip">₱0 puhunan</span>
         <span class="chip">5 minutes lang</span>
       </div>
     </div>
+    <div class="cue" aria-hidden="true">Scroll<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div>
   </section>
 
   <!-- 2 WHO -->
@@ -398,10 +574,10 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
     <div class="glow"></div>
     <div class="in center" style="text-align:center">
       <p class="eyebrow" data-a style="--i:0">Who is Buenas?</p>
-      <img class="who-logo" data-a style="--i:1;margin-top:28px" src="../assets/logo.webp" alt="Buenas">
+      <img class="who-logo" data-a style="--i:1;margin-top:28px" src="../assets/logo.webp" alt="Buenas" width="900" height="107" decoding="async" loading="lazy">
       <h2 class="h-m" data-a style="--i:2;max-width:24ch;margin-inline:auto">Isang online casino kung saan <span class="g">bawat laro, may balik.</span></h2>
       <div class="facts">
-        <div class="fact" data-a style="--i:3"><div class="lic-row"><span class="pg"><img src="../assets/pagcor.webp" alt=""></span><b>Licensed</b></div><span>Regulated ng PAGCOR</span></div>
+        <div class="fact" data-a data-g="stamp" style="--i:3"><div class="lic-row"><span class="pg"><img src="../assets/pagcor.webp" alt="" width="386" height="400" decoding="async" loading="lazy"></span><b>Licensed</b></div><span>Regulated ng PAGCOR</span></div>
         <div class="fact" data-a style="--i:4"><b>Since 2022</b><span>Nasa market na since February 2022</span></div>
         <div class="fact" data-a style="--i:5"><b>Rewards</b><span>Bonus chips, Buenas Coins at cashback</span></div>
       </div>
@@ -413,10 +589,10 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
     <div class="glow"></div>
     <div class="in center" style="text-align:center">
       <p class="eyebrow" data-a style="--i:0">The market</p>
-      <div class="mega g num" data-a style="--i:1;margin-top:18px" id="m396">₱396B</div>
+      <div class="mega g num" data-a data-g="m396" data-t=".8" style="--i:1;margin-top:18px" id="m396">₱396B</div>
       <p class="lede" data-a style="--i:2;margin-top:18px">Gross gaming revenue ng Philippine gaming industry noong 2025.</p>
       <div data-a style="--i:3;margin-top:16px"><span class="up">▲ 6.4% vs 2024</span></div>
-      <div class="ggr-def" data-a style="--i:4;margin-top:34px"><span>Total bets</span><i>−</i><span>Winnings</span><i>=</i><span class="eq">GGR</span></div>
+      <div class="ggr-def" data-a data-g="formula" data-t=".9" style="--i:4;margin-top:34px"><span>Total bets</span><i>−</i><span>Winnings</span><i>=</i><span class="eq">GGR</span></div>
       <p class="src" data-a style="--i:5;margin-top:22px">Source: PAGCOR, 2025 full-year industry GGR.</p>
     </div>
   </section>
@@ -425,9 +601,9 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
   <section class="slide">
     <div class="in">
       <p class="eyebrow" data-a style="--i:0">Online is taking over</p>
-      <h2 class="h-l" data-a style="--i:1;margin-top:12px;max-width:18ch">Lagpas kalahati na, <span class="g">online.</span></h2>
+      <h2 class="h-l" data-a style="--i:1;margin-top:12px;max-width:18ch">Lagpas kalahati na, <span class="g hitw">online.</span></h2>
       <div class="chart-wrap" data-a style="--i:2">
-        <div class="chart" role="img" aria-label="Philippine gaming GGR 2019 to 2025: 256, 99, 113, 214, 285, 372 and 396 billion pesos. Online share: 14% in 2022, 20% in 2023, 42% in 2024, 51% in 2025.">
+        <div class="chart" data-g="chart" role="img" aria-label="Philippine gaming GGR 2019 to 2025: 256, 99, 113, 214, 285, 372 and 396 billion pesos. Online share: 14% in 2022, 20% in 2023, 42% in 2024, 51% in 2025.">
           <div class="col" style="--i:0"><div class="bw" style="height:64.6%"><span class="lab"><span class="tot">₱256B</span></span><div class="bar"><span class="nb" style="height:100%"></span></div></div></div>
           <div class="col" style="--i:1"><div class="bw" style="height:25%"><span class="lab"><span class="tot">₱99B</span></span><div class="bar"><span class="nb" style="height:100%"></span></div></div></div>
           <div class="col" style="--i:2"><div class="bw" style="height:28.5%"><span class="lab"><span class="tot">₱113B</span></span><div class="bar"><span class="nb" style="height:100%"></span></div></div></div>
@@ -456,8 +632,8 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
           <p class="lede" data-a style="--i:2">Milyon-milyon na ang naglalaro online. Ang tanong lang: saan sila naglalaro?</p>
         </div>
         <div class="pl-nums">
-          <div class="pl-num" data-a style="--i:3"><b class="g num">~10M</b><span>active players on licensed platforms</span></div>
-          <div class="pl-num" data-a style="--i:4"><b class="num" id="m32">32M+</b><span>registered online gaming accounts, January–May 2025</span></div>
+          <div class="pl-num" data-a data-g="p10" data-t=".8" style="--i:3"><b class="g num">~10M</b><span>active players on licensed platforms</span></div>
+          <div class="pl-num" data-a data-g="p32" data-t=".8" style="--i:4"><b class="num" id="m32">32M+</b><span>registered online gaming accounts, January–May 2025</span></div>
           <p class="src" data-a style="--i:5">Source: PAGCOR data cited at the Senate Committee on Games and Amusements, 2025.</p>
         </div>
       </div>
@@ -466,15 +642,15 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
 
   <!-- 6 FOR THEM -->
   <section class="slide s-them">
-    <div class="bg"><img src="../assets/t-2020.webp" alt=""></div>
+    <div class="bg"><img src="../assets/t-2020.webp" alt="" width="1400" height="939" decoding="async" loading="lazy"></div>
     <div class="in center" style="text-align:center">
       <p class="eyebrow" data-a style="--i:0">The product</p>
       <h2 class="h-l" data-a style="--i:1;margin-top:14px;max-width:22ch;margin-inline:auto">We don't create players. <span class="g">We give them a better place to play.</span></h2>
-      <div class="from" data-a style="--i:2">
+      <div class="from" data-a data-g="from" data-t=".8" style="--i:2">
         <span class="src-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>Casino</span>
         <span class="src-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg>Other online sites</span>
         <i class="arrow"></i>
-        <span class="to"><span><img src="../assets/mark.webp" alt=""></span>Buenas</span>
+        <span class="to"><span><img src="../assets/mark.webp" alt="" width="256" height="176" decoding="async" loading="lazy"></span>Buenas</span>
       </div>
       <p class="lede" data-a style="--i:3;margin-top:28px">Same games, pero dito may balik sa bawat laro.</p>
       <div class="takeaway" data-a style="--i:4;justify-content:center;max-width:620px;margin-inline:auto;margin-top:26px"><span>Who you invite:</span><b>people you know who already play.</b></div>
@@ -488,11 +664,11 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
       <h2 class="h-l" data-a style="--i:1;margin-top:12px;max-width:20ch">Sa bawat step, <span class="g">may balik.</span></h2>
       <ol class="journey">
         <li class="jstep" data-a style="--i:2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#F7941D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M9.5 12l2 2 3.5-4"/></svg></span><div class="tx"><span class="k">Step 1</span><b>Sign up</b><span class="d">Verified, 21 and up</span></div></li>
-        <li class="jstep" data-a style="--i:3"><span class="ic"><img src="../assets/promo-mano.webp" alt=""></span><div class="tx"><span class="k">First deposit</span><b>Buena Mano Bonus</b><span class="d">+50% bonus chips at 100 Buenas Coins</span></div></li>
-        <li class="jstep" data-a style="--i:4"><span class="ic two"><img src="../assets/promo-pa10.webp" alt=""><img src="../assets/promo-pa5.webp" alt=""></span><div class="tx"><span class="k">Every reload</span><b>Pa-Buenas</b><span class="d">Extra bonus chips at Buenas Coins</span></div></li>
-        <li class="jstep" data-a style="--i:5"><span class="ic"><img src="../assets/promo-rush.webp" alt=""></span><div class="tx"><span class="k">While playing</span><b>Buenas Coin Rush</b><span class="d">Buenas Coins sa bawat ₱10,000 bet</span></div></li>
-        <li class="jstep" data-a style="--i:6"><span class="ic"><img src="../assets/club-logo.webp" alt=""></span><div class="tx"><span class="k">Every week</span><b>Buenas Club</b><span class="d">2% hanggang 10% cashback</span></div></li>
-        <li class="jstep" data-a style="--i:7"><span class="ic"><img src="../assets/mall.webp" alt=""></span><div class="tx"><span class="k">Anytime</span><b>Buenas Mall &amp; Deals</b><span class="d">Ipalit ang coins sa chips at rewards</span></div></li>
+        <li class="jstep" data-a style="--i:3"><span class="ic"><img src="../assets/promo-mano.webp" alt="" width="480" height="385" decoding="async" loading="lazy"></span><div class="tx"><span class="k">First deposit</span><b>Buena Mano Bonus</b><span class="d">+50% bonus chips at 100 Buenas Coins</span></div></li>
+        <li class="jstep" data-a style="--i:4"><span class="ic two"><img src="../assets/promo-pa10.webp" alt="" width="417" height="480" decoding="async" loading="lazy"><img src="../assets/promo-pa5.webp" alt="" width="416" height="480" decoding="async" loading="lazy"></span><div class="tx"><span class="k">Every reload</span><b>Pa-Buenas</b><span class="d">Extra bonus chips at Buenas Coins</span></div></li>
+        <li class="jstep" data-a style="--i:5"><span class="ic"><img src="../assets/promo-rush.webp" alt="" width="480" height="285" decoding="async" loading="lazy"></span><div class="tx"><span class="k">While playing</span><b>Buenas Coin Rush</b><span class="d">Buenas Coins sa bawat ₱10,000 bet</span></div></li>
+        <li class="jstep" data-a style="--i:6"><span class="ic"><img src="../assets/club-logo.webp" alt="" width="480" height="467" decoding="async" loading="lazy"></span><div class="tx"><span class="k">Every week</span><b>Buenas Club</b><span class="d">2% hanggang 10% cashback</span></div></li>
+        <li class="jstep" data-a style="--i:7"><span class="ic"><img src="../assets/mall.webp" alt="" width="360" height="360" decoding="async" loading="lazy"></span><div class="tx"><span class="k">Anytime</span><b>Buenas Mall &amp; Deals</b><span class="d">Ipalit ang coins sa chips at rewards</span></div></li>
       </ol>
     </div>
   </section>
@@ -503,15 +679,15 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
       <p class="eyebrow" data-a style="--i:0">How you earn</p>
       <h2 class="h-l" data-a style="--i:1;margin-top:12px">2 ways to earn.</h2>
       <div class="ways">
-        <div class="way hot" data-a style="--i:2">
+        <div class="way hot" data-a data-g="cnt" data-t=".5" style="--i:2">
           <span class="pill x">Christmas promo · limited time</span>
-          <div class="pct g num">25%<small> / week</small></div>
+          <div class="pct g num"><span class="cn" data-to="25">25%</span><small> / week</small></div>
           <h3>Player Commission</h3>
           <p>Mula sa total weekly GGR ng lahat ng players na in-invite mo. Regular rate: 20%.</p>
         </div>
-        <div class="way" data-a style="--i:3">
+        <div class="way" data-a data-g="cnt" data-t=".5" style="--i:3">
           <span class="pill">Monthly</span>
-          <div class="pct num"><small style="display:block;font-size:.3em;margin-bottom:.2em">up to</small>5%<small> / month</small></div>
+          <div class="pct num"><small style="display:block;font-size:.3em;margin-bottom:.2em">up to</small><span class="cn" data-to="5">5%</span><small> / month</small></div>
           <h3>Host Override</h3>
           <p>Mula sa total monthly GGR ng mga host na in-invite mo. Buo pa rin ang commission nila.</p>
         </div>
@@ -525,8 +701,8 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
       <div class="calc-grid">
         <div class="stack">
           <p class="eyebrow" data-a style="--i:0">Way #1 · Player Commission</p>
-          <h2 class="h-m" data-a style="--i:1">You earn <span class="swap"><span class="old">20%</span><span class="new g">25%</span></span> of your players' total GGR, <span class="g">every week.</span></h2>
-          <div class="xmas" role="note">
+          <h2 class="h-m" data-a data-g="swap" data-t="1" style="--i:1">You earn <span class="swap"><span class="old">20%</span><span class="new g">25%</span></span> of your players' total GGR, <span class="g">every week.</span></h2>
+          <div class="xmas" data-g="xmas" role="note">
             <div class="snow" aria-hidden="true"><i style="left:8%;animation-duration:6s"></i><i style="left:30%;animation-duration:8s;animation-delay:1s"></i><i style="left:52%;animation-duration:7s;animation-delay:2s"></i><i style="left:74%;animation-duration:9s;animation-delay:.5s"></i><i style="left:90%;animation-duration:6.5s;animation-delay:3s"></i></div>
             <svg class="gift" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="xgBox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF3B30"/><stop offset="1" stop-color="#B6271C"/></linearGradient><linearGradient id="xgGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE45C"/><stop offset="1" stop-color="#F7941D"/></linearGradient></defs><rect x="22" y="52" width="76" height="56" rx="8" fill="url(#xgBox)"/><rect x="16" y="40" width="88" height="18" rx="6" fill="#E8302A"/><rect x="53" y="40" width="14" height="68" fill="url(#xgGold)"/><path d="M60 40c-6-14-24-18-26-8-2 9 14 9 26 8zM60 40c6-14 24-18 26-8 2 9-14 9-26 8z" fill="url(#xgGold)"/><circle cx="60" cy="38" r="5" fill="#FFD700"/><path d="M30 46c4-6 12-6 14 0-6 0-9 3-14 0z" fill="#1F9D55"/><circle cx="43" cy="46" r="3" fill="#FF2A00"/><text x="60" y="90" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="20" fill="#FFF6E6">+5%</text></svg>
             <div class="t"><span class="tag">Christmas promo · Limited time</span><b>Player Commission is 25% instead of 20%.</b><span>Pamasko namin sa hosts, for a limited time only.</span></div>
@@ -534,7 +710,7 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
           <p class="lede" data-a style="--i:3;font-size:1rem">Kasama ang lahat ng game types. Walang limit sa players. Bawal lang ang under 21 at government officials at employees.</p>
         </div>
         <div class="panel" data-a style="--i:2">
-          <div class="field">
+          <div class="field" data-g="hint" data-t="1">
             <label for="pl">Number of players <output id="o-pl" class="num">20</output></label>
             <input type="range" id="pl" min="1" max="100" value="20" step="1">
           </div>
@@ -548,7 +724,7 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
             <div class="t"><span>Total weekly GGR</span><b id="c-tot">₱20,000</b></div>
             <div><span>× Player commission <span class="xr">Xmas</span></span><b><s class="was">20%</s>25%</b></div>
           </div>
-          <div class="res num">
+          <div class="res num" data-g="res" data-t="1">
             <div class="big"><span>Kita mo kada linggo</span><b id="r-wk">₱5,000</b></div>
             <div><span>Kada buwan (× 4 weeks)</span><b id="r-mo">₱20,000</b></div>
           </div>
@@ -567,18 +743,18 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
           <h2 class="h-m" data-a style="--i:1">Invite other hosts. Earn <span class="g">up to 5% more, every month.</span></h2>
           <p class="lede" data-a style="--i:2;font-size:1rem">Base sa total monthly GGR ng lahat ng hosts na in-invite mo. Paid every end of the month. Buo pa rin ang commission nila.</p>
           <div data-a style="--i:3">
-            <div class="ladder" id="ladder">
-              <div class="rung" style="--i:0" data-n="1" data-r="1"><img src="../assets/gem1.webp" alt=""><span class="nm">Bronze</span><span class="blk" style="height:70px;background:rgba(247,148,29,.16)"><b>1%</b><span>1 host</span></span></div>
-              <div class="rung" style="--i:1" data-n="3" data-r="2"><img src="../assets/gem2.webp" alt=""><span class="nm">Silver</span><span class="blk" style="height:92px;background:rgba(247,148,29,.26)"><b>2%</b><span>3 hosts</span></span></div>
-              <div class="rung" style="--i:2" data-n="5" data-r="3"><img src="../assets/gem3.webp" alt=""><span class="nm">Gold</span><span class="blk" style="height:114px;background:rgba(247,148,29,.38)"><b>3%</b><span>5 hosts</span></span></div>
-              <div class="rung" style="--i:3" data-n="10" data-r="4"><img src="../assets/gem4.webp" alt=""><span class="nm">Platinum</span><span class="blk" style="height:136px;background:rgba(247,148,29,.52)"><b>4%</b><span>10 hosts</span></span></div>
-              <div class="rung" style="--i:4" data-n="20" data-r="5"><img src="../assets/gem5.webp" alt=""><span class="nm">Diamond</span><span class="blk" style="height:158px;background:rgba(247,148,29,.7)"><b>5%</b><span>20 hosts</span></span></div>
+            <div class="ladder" id="ladder" data-g="ladder" data-t=".8">
+              <div class="rung" style="--i:0" data-n="1" data-r="1"><img src="../assets/gem1.webp" alt="" width="99" height="120" decoding="async" loading="lazy"><span class="nm">Bronze</span><span class="blk" style="height:70px;background:rgba(247,148,29,.16)"><b>1%</b><span>1 host</span></span></div>
+              <div class="rung" style="--i:1" data-n="3" data-r="2"><img src="../assets/gem2.webp" alt="" width="100" height="120" decoding="async" loading="lazy"><span class="nm">Silver</span><span class="blk" style="height:92px;background:rgba(247,148,29,.26)"><b>2%</b><span>3 hosts</span></span></div>
+              <div class="rung" style="--i:2" data-n="5" data-r="3"><img src="../assets/gem3.webp" alt="" width="100" height="120" decoding="async" loading="lazy"><span class="nm">Gold</span><span class="blk" style="height:114px;background:rgba(247,148,29,.38)"><b>3%</b><span>5 hosts</span></span></div>
+              <div class="rung" style="--i:3" data-n="10" data-r="4"><img src="../assets/gem4.webp" alt="" width="99" height="120" decoding="async" loading="lazy"><span class="nm">Platinum</span><span class="blk" style="height:136px;background:rgba(247,148,29,.52)"><b>4%</b><span>10 hosts</span></span></div>
+              <div class="rung" style="--i:4" data-n="20" data-r="5"><img src="../assets/gem5.webp" alt="" width="100" height="120" decoding="async" loading="lazy"><span class="nm">Diamond</span><span class="blk" style="height:158px;background:rgba(247,148,29,.7)"><b>5%</b><span>20 hosts</span></span></div>
             </div>
             <div class="arrow-up"><span>Mas maraming active hosts</span><i></i><span>Mas mataas na rate</span></div>
           </div>
         </div>
         <div class="panel" data-a style="--i:2">
-          <div class="field">
+          <div class="field" data-g="hint" data-t="1">
             <label for="hn">Active hosts na na-invite mo <output id="o-hn" class="num">3</output></label>
             <input type="range" id="hn" min="1" max="40" value="3" step="1">
           </div>
@@ -611,7 +787,7 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
         <div class="op" data-a style="--i:3">+</div>
         <div class="card" data-a style="--i:4"><span>Host Override</span><b id="s-ov">₱3,000</b><small id="s-ov-d">Silver · 3 hosts × ₱50,000 × 2%</small></div>
         <div class="op" data-a style="--i:5">=</div>
-        <div class="card total" data-a style="--i:6"><span>Total kada buwan</span><b id="s-tot">₱23,000</b><small>Example lang. Depende sa activity ng players at hosts mo.</small></div>
+        <div class="card total" data-a data-g="total" data-t=".85" style="--i:6"><span>Total kada buwan</span><b id="s-tot">₱23,000</b><small>Example lang. Depende sa activity ng players at hosts mo.</small></div>
       </div>
       <div class="edit" data-a style="--i:7">
         <button class="ghost" type="button" data-go="9">Baguhin ang players</button>
@@ -640,7 +816,7 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
   <section class="slide s-end">
     <div class="glow"></div>
     <div class="in center" style="text-align:center">
-      <img class="cover-mark" data-a style="--i:0;margin:0 auto 24px" src="../assets/mark.webp" alt="">
+      <img class="cover-mark" data-a style="--i:0;margin:0 auto 24px" src="../assets/mark.webp" alt="" width="256" height="176" decoding="async" loading="lazy">
       <h2 class="h-xl" data-a style="--i:1">Ready ka na?</h2>
       <p class="lede" data-a style="--i:2;margin-top:18px">Kausapin ang host na nag-share nito sa'yo. Sila ang tutulong sa'yo mag-sign up.</p>
       <div class="recap">
@@ -648,7 +824,7 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
         <div data-a style="--i:4"><b>Legit ang Buenas</b><span>Licensed ng PAGCOR, may rewards sa bawat laro</span></div>
         <div data-a style="--i:5"><b>2 ways to earn</b><span>25% weekly + up to 5% monthly, ₱0 puhunan</span></div>
       </div>
-      <img class="rg" data-a style="--i:6" src="../assets/rg.webp" alt="Gambling for 21 years old and above only. Gambling can be addictive, know when to stop.">
+      <img class="rg" data-a style="--i:6" src="../assets/rg.webp" alt="Gambling for 21 years old and above only. Gambling can be addictive, know when to stop." width="1200" height="373" decoding="async" loading="lazy">
       <p class="fine" data-a style="--i:7">Examples only. Actual earnings depend on your players' and hosts' activity. Real-money bets only; bonus chips are not included in GGR. The 25% Player Commission is a limited-time Christmas promo; the regular rate is 20%. Open to 21 years old and above. Government officials and employees are not allowed to join.</p>
     </div>
   </section>
@@ -765,17 +941,65 @@ s.was{color:var(--dim);font-weight:500;text-decoration-color:var(--red);text-dec
   hooks[8]=()=>demo('pc',[[pl,60],[gg,Math.min(+gg.max,+gg.value+30)]]);
   hooks[9]=()=>demo('ov',[[hn,12],[hg,Math.min(+hg.max,+hg.value+20)]]);
 
-  /* ---------- scroll mode: sections reveal as they enter ---------- */
+  /* ---------- scroll view: every element animates when it is on sight ---------- */
   let scrollStarted=false;
   function startScroll(){
     if(scrollStarted) return; scrollStarted=true;
-    const ran={};
-    if(!('IntersectionObserver' in window)){ slides.forEach(s=>s.classList.add('on')); return; }
-    const reveal=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('on'); reveal.unobserve(e.target); } }),{threshold:.18});
-    const cur=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; const i=slides.indexOf(e.target); idx=i;
-      bbs.forEach((b,k)=>{ b.classList.toggle('on',k===i); b.classList.toggle('done',k<i); });
-      if(!ran[i]&&hooks[i]){ ran[i]=1; setTimeout(()=>hooks[i](),250); } }),{rootMargin:'-45% 0px -50% 0px'});
-    slides.forEach(s=>{ reveal.observe(s); cur.observe(s); });
+    document.body.classList.add('ready');
+    const els=$$('[data-a],[data-g]'); let pending=els.length, io=null;
+    const later=(fn,ms)=>setTimeout(fn,ms);
+    const tw=(from,to,dur,step,done)=>{ const t0=performance.now(); let dead=false; (function f(t){ if(dead) return; const k=Math.min(1,Math.max(0,(t-t0)/dur)), e=1-Math.pow(1-k,3); step(from+(to-from)*e); if(k<1) requestAnimationFrame(f); else if(done) done(); })(t0); return ()=>{ dead=true }; };
+    /* key-point sequences, by group */
+    const GH={
+      m396:el=>{ tw(0,396,1600,v=>{ el.textContent='₱'+Math.round(v)+'B' }); },
+      p10:el=>{ const b=el.querySelector('b'); tw(0,10,1100,v=>{ b.textContent='~'+Math.round(v)+'M' }); },
+      p32:el=>{ const b=el.querySelector('b'); tw(0,32,1400,v=>{ b.textContent=Math.round(v)+'M+' }); },
+      cnt:el=>{ el.querySelectorAll('.cn').forEach(c=>{ tw(0,+c.dataset.to,1100,v=>{ c.textContent=Math.round(v)+'%' }); }); },
+      chart:el=>{ const sec=el.closest('.slide');
+        el.querySelectorAll('.sh').forEach((s,k)=>{ const to=parseInt(s.textContent,10); s.textContent='0%'; later(()=>tw(0,to,1000,v=>{ s.textContent=Math.round(v)+'%' }),1750+k*300); });
+        later(()=>sec.classList.add('hit'),1750+900+950); },
+      res:el=>{ if(RATE<=.2) return; const wk=$('#r-wk'), mo=$('#r-mo'); let dead=false, stop=null;
+        const kill=()=>{ dead=true; if(stop) stop(); };
+        [pl,gg].forEach(x=>x.addEventListener('input',kill,{once:true}));
+        const base=()=>(+pl.value)*GV[+gg.value];
+        wk.textContent=peso(base()*.2); mo.textContent=peso(base()*.2*4);
+        later(()=>{ if(dead) return; const t=base(); stop=tw(t*.2,t*RATE,1200,v=>{ wk.textContent=peso(v); mo.textContent=peso(v*4); },()=>{ calc(); const x=$('#sl-pc .xr'); if(x) x.classList.add('play'); }); },450); },
+      hint:el=>{ const inp=el.querySelector('input'); if(!inp) return; let dead=false; const stop=()=>{ dead=true; inp.classList.remove('demo'); };
+        inp.addEventListener('pointerdown',stop,{once:true}); inp.addEventListener('input',stop,{once:true});
+        [500,1150,1700,2350].forEach((ms,k)=>later(()=>{ if(!dead) inp.classList.toggle('demo',k%2===0); },ms)); },
+      ladder:()=>{ let dead=false; hn.addEventListener('input',()=>{ dead=true },{once:true});
+        rungs.forEach(r=>r.classList.remove('on'));
+        rungs.forEach((r,k)=>later(()=>{ if(!dead) rungs.forEach((x,j)=>x.classList.toggle('on',j===k)); },1450+k*250));
+        later(()=>{ calc(); },1450+5*250+350); },
+      total:el=>{ const b=$('#s-tot'); tw(0,+b.dataset.v,1400,v=>{ b.textContent=peso(v) },()=>{ calc(); el.classList.add('shine'); }); }
+    };
+    const fire=(el,inst)=>{ if(el._go) return; el._go=1; pending--; if(io) io.unobserve(el); clearTimeout(el._t);
+      if(inst){ el.classList.add('now','go'); requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.remove('now'))); return; }
+      el.classList.add('go','play'); const g=el.dataset.g; if(g&&GH[g]) GH[g](el); };
+    /* progress line fallback, scroll cue, and a safety net at the very bottom of the page */
+    const native=!!(window.CSS&&CSS.supports&&CSS.supports('animation-timeline: scroll()'));
+    const pi=$('.prog i'); let tick=0, moved=false;
+    const onS=()=>{ if(tick) return; tick=requestAnimationFrame(()=>{ tick=0;
+      const y=window.scrollY||0, max=document.documentElement.scrollHeight-innerHeight;
+      if(!native&&pi) pi.style.setProperty('--p',max>0?Math.min(1,y/max).toFixed(4):0);
+      if(!moved&&y>40){ moved=true; document.body.classList.add('scrolled'); }
+      if(pending>0&&max-y<8) els.forEach(el=>{ if(!el._go&&el.getBoundingClientRect().top<innerHeight){ el.style.setProperty('--d',0); fire(el); } });
+    }); };
+    addEventListener('scroll',onS,{passive:true}); onS();
+    if(reduce||!('IntersectionObserver' in window)){ els.forEach(el=>fire(el,true)); return; }
+    let batch=[], raf=0;
+    const flush=()=>{ raf=0; const b=batch; batch=[]; b.sort((x,y)=>(x.compareDocumentPosition(y)&4)?-1:1).forEach((el,k)=>{ el.style.setProperty('--d',Math.min(k,7)); fire(el); }); };
+    /* simple reveals fire as they enter; key-point groups wait until most of the group is visible */
+    const ready=e=>{ const el=e.target, h=e.boundingClientRect.height||1, vh=e.rootBounds?e.rootBounds.height:innerHeight;
+      const strict=el.dataset.t!=null||!el.hasAttribute('data-a');
+      return e.intersectionRect.height>=(strict?Math.min(h*(+el.dataset.t||.6),vh*.5):Math.min(h*.2,48))-1; };
+    io=new IntersectionObserver(es=>{ es.forEach(e=>{ const el=e.target; if(el._go||el._q) return;
+        if(!e.isIntersecting){ clearTimeout(el._t); el._t=0; if(e.boundingClientRect.bottom<=0) fire(el,true); return; }
+        if(ready(e)){ el._q=1; batch.push(el); }
+        else if(!el._t){ el._t=setTimeout(()=>{ if(!el._go&&!el._q){ el.style.setProperty('--d',0); fire(el); } },1400); }
+      }); if(batch.length&&!raf) raf=requestAnimationFrame(flush);
+    },{threshold:[0,.1,.2,.3,.4,.5,.6,.7,.8,.9,1],rootMargin:'0px 0px -6% 0px'});
+    els.forEach(el=>io.observe(el));
   }
 
   /* ---------- start ---------- */
