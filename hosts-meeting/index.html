@@ -459,6 +459,24 @@ html.js .in .vb i{transform:scaleX(1)}
 .gift em{display:block;margin-top:6px;font-style:normal;font-family:var(--f-display);font-weight:600;font-size:var(--s-xs);letter-spacing:.05em;text-transform:uppercase;color:var(--gold)}
 html.js .gift{opacity:0;transform:translateY(16px) rotate(-2deg);transition:opacity .5s,transform .6s cubic-bezier(.3,.7,.2,1);transition-delay:calc(.6s + var(--k)*.15s)}
 html.js .in .gift{opacity:1;transform:none}
+.ladder{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:clamp(4px,.8vw,10px);align-items:end;height:min(40vh,300px);margin-top:4px;border-bottom:2px solid rgba(255,215,0,.35)}
+.lb{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0;position:relative}
+.lb i{display:block;width:100%;height:calc(var(--v)*82%);border-radius:8px 8px 0 0;background:linear-gradient(180deg,#E0182D,#8a0d18);position:relative;transform-origin:50% 100%}
+.lb i::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:18%;transform:translateX(-50%);background:linear-gradient(180deg,#FFD700,#F7941D);opacity:.9}
+.lb.t3 i{background:linear-gradient(180deg,#FF3B2F,#B3121F)}
+.lb.t1 i{background:linear-gradient(180deg,#FFF1A8,#FFD700 40%,#F7941D);box-shadow:0 0 40px rgba(255,200,0,.45)}
+.lb.t1 i::before{background:linear-gradient(180deg,#E0182D,#A50F1F)}
+.lb .amt{font-family:var(--f-display);font-weight:700;font-size:clamp(.62rem,1.15vw,.92rem);margin-bottom:6px;white-space:nowrap}
+.lb.t3 .amt{font-size:clamp(.7rem,1.35vw,1.08rem);color:var(--gold)}
+.lb.t1 .amt{font-size:clamp(.8rem,1.7vw,1.35rem);color:var(--gold)}
+.lb .rk{position:absolute;bottom:-24px;font-size:clamp(.55rem,.95vw,.74rem);color:var(--mute);white-space:nowrap}
+.lb.t1 .rk{color:var(--gold);font-weight:700}
+.lb .crown{width:clamp(18px,2.4vw,30px);fill:var(--gold);margin-bottom:4px;filter:drop-shadow(0 0 10px rgba(255,200,0,.7))}
+html.js .lb i{transform:scaleY(0);transition:transform .7s cubic-bezier(.3,.7,.2,1);transition-delay:calc(.4s + var(--k)*.09s)}
+html.js .in .lb i{transform:scaleY(1)}
+html.js .lb .amt,html.js .lb .crown{opacity:0;transition:opacity .4s;transition-delay:calc(.8s + var(--k)*.09s)}
+html.js .in .lb .amt,html.js .in .lb .crown{opacity:1}
+.ladder+.tot{margin-top:30px}
 .xmas .pd .blk{position:relative;background:linear-gradient(180deg,#D7141F,#8a0d18);color:var(--paper)}
 .xmas .pd .blk::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:16%;transform:translateX(-50%);background:linear-gradient(180deg,#FFD700,#F7941D)}
 .xmas .pd.p1 .blk{background:linear-gradient(180deg,#FFE066,#FFD700 40%,#F7941D)}
@@ -676,20 +694,10 @@ html.js .in .pd .amt{opacity:1}
 
 <section class="slide xmas b"><div class="baubles" aria-hidden="true"><i style="--l:96px;--s:58px;--c1:#FFD700;--c2:#E08A12;--d:0s"></i><i style="--l:150px;--s:42px;--c1:#FF4A3D;--c2:#9A0F1C;--d:-1.3s"></i><i style="--l:58px;--s:34px;--c1:#FFFFFF;--c2:#D9CFD7;--d:-.7s"></i></div><div class="wrap stack">
   <p class="eyebrow rv">Host Leaderboard · Prizes every week</p>
-  <h2 class="h-sm rv" style="--i:1">Top 15 Hosts win, <span class="g">every week</span></h2>
-  <div class="podwrap" style="margin-top:6px">
-    <div class="pod">
-      <div class="pd p2" style="--k:1"><div class="amt"><span class="php">₱</span>90,000</div><div class="blk" style="--ph:56%"><span class="n">2</span></div></div>
-      <div class="pd p1" style="--k:2"><div class="amt"><span class="g"><span class="php">₱</span>100,000</span></div><div class="blk" style="--ph:78%"><svg class="bow" viewBox="0 0 48 28"><path d="M24 15C17 2 5 1 5 9s12 8 19 6z" fill="#E0182D"/><path d="M24 15c7-13 19-14 19-6s-12 8-19 6z" fill="#E0182D"/><path d="M24 15l-7 12M24 15l7 12" stroke="#E0182D" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="15" r="4.5" fill="#B10F1F"/></svg><span class="n">1</span></div></div>
-      <div class="pd p3" style="--k:0"><div class="amt"><span class="php">₱</span>80,000</div><div class="blk" style="--ph:40%"><span class="n">3</span></div></div>
-    </div>
-    <div class="rest rv" style="--i:3">
-      <div class="rrow"><span>Top 4 to 5</span><b><span class="php">₱</span>60,000 <small>each</small></b></div>
-      <div class="rrow"><span>Top 6 to 10</span><b><span class="php">₱</span>40,000 <small>each</small></b></div>
-      <div class="rrow"><span>Top 11 to 15</span><b><span class="php">₱</span>32,000 <small>each</small></b></div>
-      <p class="tot"><b><span class="php">₱</span>750,000</b> every week, for 4 weeks. <b><span class="php">₱</span>3M</b> in total.</p>
-    </div>
-  </div>
+  <h2 class="h-sm rv" style="--i:1">The higher you rank, <span class="g">the bigger the prize</span></h2>
+  <p class="lede rv" style="--i:2;max-width:none">Top 15 Hosts win every week, up to <span class="php">₱</span>100,000 for Top 1.</p>
+  <div class="ladder rv" style="--i:3"><div class="lb" style="--v:0.25;--k:0"><span class="amt"><span class="php">₱</span>25K</span><i></i><span class="rk">Top 15</span></div><div class="lb" style="--v:0.27;--k:1"><span class="amt"><span class="php">₱</span>27K</span><i></i><span class="rk">Top 14</span></div><div class="lb" style="--v:0.28;--k:2"><span class="amt"><span class="php">₱</span>28K</span><i></i><span class="rk">Top 13</span></div><div class="lb" style="--v:0.30;--k:3"><span class="amt"><span class="php">₱</span>30K</span><i></i><span class="rk">Top 12</span></div><div class="lb" style="--v:0.32;--k:4"><span class="amt"><span class="php">₱</span>32K</span><i></i><span class="rk">Top 11</span></div><div class="lb" style="--v:0.35;--k:5"><span class="amt"><span class="php">₱</span>35K</span><i></i><span class="rk">Top 10</span></div><div class="lb" style="--v:0.38;--k:6"><span class="amt"><span class="php">₱</span>38K</span><i></i><span class="rk">Top 9</span></div><div class="lb" style="--v:0.40;--k:7"><span class="amt"><span class="php">₱</span>40K</span><i></i><span class="rk">Top 8</span></div><div class="lb" style="--v:0.45;--k:8"><span class="amt"><span class="php">₱</span>45K</span><i></i><span class="rk">Top 7</span></div><div class="lb" style="--v:0.50;--k:9"><span class="amt"><span class="php">₱</span>50K</span><i></i><span class="rk">Top 6</span></div><div class="lb" style="--v:0.60;--k:10"><span class="amt"><span class="php">₱</span>60K</span><i></i><span class="rk">Top 5</span></div><div class="lb" style="--v:0.70;--k:11"><span class="amt"><span class="php">₱</span>70K</span><i></i><span class="rk">Top 4</span></div><div class="lb t3" style="--v:0.80;--k:12"><span class="amt"><span class="php">₱</span>80K</span><i></i><span class="rk">Top 3</span></div><div class="lb t3" style="--v:0.90;--k:13"><span class="amt"><span class="php">₱</span>90K</span><i></i><span class="rk">Top 2</span></div><div class="lb t1" style="--v:1.00;--k:14"><svg class="crown" viewBox="0 0 24 24"><path d="M3 18 2 7l5.5 4L12 4l4.5 7L22 7l-1 11z"/></svg><span class="amt"><span class="php">₱</span>100K</span><i></i><span class="rk">Top 1</span></div></div>
+  <p class="tot rv" style="--i:4"><b><span class="php">₱</span>750,000</b> every week, for 4 weeks. <b><span class="php">₱</span>3M</b> in total.</p>
 </div></section>
 
 <section class="slide xmas"><div class="wrap stack">
