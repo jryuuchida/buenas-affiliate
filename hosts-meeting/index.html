@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buenas Hosts and Master Hosts' Meeting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* Same theme as the Buenas Affiliate Program page: dark ink ground, gold-orange-red gradient, Poppins + Hanken Grotesk. */
+:root{
+  --ink:#231B23;--ink-2:#2D232D;--ink-3:#3A2E39;--paper:#F9F9F9;--mute:#BFB3BD;
+  --gold:#FFD700;--orange:#F7941D;--red:#FF0000;--peach:#FDD3A0;
+  --grad:linear-gradient(90deg,#FFD700 0%,#F7941D 45%,#FF2A00 100%);
+  --f-display:"Poppins",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-body:"Hanken Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --s-xs:.8125rem;--s-sm:.9375rem;--s-md:1.0625rem;--s-lg:1.375rem;
+  --s-xl:clamp(1.75rem,4.6vw,2.75rem);--s-2xl:clamp(2.25rem,6.4vw,4.25rem);--s-3xl:clamp(3rem,10vw,7rem);
+  --wrap:1120px;color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--f-body);font-size:var(--s-md);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.02em}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{font-family:var(--f-display);font-weight:600;font-size:var(--s-xs);letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+.lede{font-size:var(--s-lg);color:var(--mute);line-height:1.45;max-width:40ch}
+.num{font-variant-numeric:tabular-nums}
+.note{font-size:var(--s-xs);color:var(--mute)}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink-3);border-radius:99px;padding:7px 16px;font-size:var(--s-sm);background:var(--ink-2)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+
+.slide{min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden;padding:104px max(20px,5vw) 72px}
+.wrap{max-width:var(--wrap);margin-inline:auto;width:100%;position:relative}
+.stack{display:flex;flex-direction:column;gap:22px}
+.slide>.wrap{z-index:1}
+.slide h2{font-size:var(--s-2xl);font-weight:700}
+.glow::after{content:"";position:absolute;width:900px;height:900px;right:-320px;top:-240px;border-radius:50%;background:radial-gradient(circle,rgba(247,148,29,.30),rgba(255,0,0,.08) 45%,transparent 70%);pointer-events:none}
+.glow.left::after{right:auto;left:-360px;top:auto;bottom:-360px}
+.alt{background:var(--ink-2)}
+.alt .card,.alt .chip{background:var(--ink)}
+
+/* reveal on scroll */
+html.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*110ms)}
+html.js .in .rv{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:50;background:color-mix(in srgb,var(--ink) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding-inline:max(20px,5vw)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+.top img{height:20px;width:auto}
+.pill{font-size:var(--s-xs);color:var(--mute);border:1px solid var(--ink-3);border-radius:99px;padding:4px 12px;white-space:nowrap}
+.progress{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--grad);transform-origin:0 50%;transform:scaleX(0)}
+.dots{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:9px}
+.dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:var(--ink-3);cursor:pointer;transition:transform .25s,background .25s}
+.dots button.on{background:var(--orange);transform:scale(1.5)}
+@media(max-width:700px){.dots{display:none}}
+
+/* shared pieces */
+.card{background:var(--ink-2);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:1.25rem}
+.card p{color:var(--mute)}
+.ico{width:54px;height:54px;border-radius:16px;background:var(--ink-3);display:grid;place-items:center;flex:0 0 54px}
+.ico svg{width:28px;height:28px;fill:none;stroke:url(#gg);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.ph{border:1.5px dashed #6A5968;border-radius:20px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 14px,transparent 14px 28px),var(--ink-2);display:grid;place-items:center;text-align:center;color:var(--mute);padding:18px;min-height:150px}
+.ph svg{width:34px;height:34px;fill:none;stroke:var(--mute);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin:0 auto 8px}
+.ph b{display:block;font-family:var(--f-display);font-weight:600;color:var(--paper);font-size:var(--s-sm)}
+.ph small{font-size:var(--s-xs)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24"><stop offset="0" stop-color="#FFD700"/><stop offset=".5" stop-color="#F7941D"/><stop offset="1" stop-color="#FF2A00"/></linearGradient><linearGradient id="gg48" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="48" y2="48"><stop offset="0" stop-color="#FFD700"/><stop offset=".5" stop-color="#F7941D"/><stop offset="1" stop-color="#FF2A00"/></linearGradient></defs></svg>
+
+<header class="top"><div class="wrap">
+  <img src="assets/logo.png" alt="Buenas">
+  <span class="pill num" id="count">Hosts' Meeting</span>
+</div><div class="progress" id="progress"></div></header>
+<nav class="dots" id="dots" aria-label="Slides"></nav>
+
+<!-- 1 · TITLE -->
+<style>
+.hero h1{font-size:var(--s-3xl);font-weight:800;line-height:.98;letter-spacing:-.035em}
+.hero .logo{height:clamp(34px,5vw,52px);width:auto;max-width:none;align-self:flex-start;flex:0 0 auto}
+.cue{margin-top:20px;display:inline-flex;align-items:center;gap:12px;color:var(--mute);font-size:var(--s-sm)}
+.cue i{width:22px;height:36px;border:2px solid var(--ink-3);border-radius:12px;position:relative}
+.cue i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--orange);animation:cue 1.6s infinite}
+@keyframes cue{0%{transform:translateY(0);opacity:1}80%{transform:translateY(12px);opacity:0}100%{opacity:0}}
+</style>
+<section class="slide hero glow"><div class="wrap stack">
+  <img class="logo rv" src="assets/logo.png" alt="Buenas">
+  <p class="eyebrow rv" style="--i:1">December 12, 2026 · Hosts and Master Hosts' Meeting</p>
+  <h1 class="rv" style="--i:2;font-size:clamp(2.8rem,8.6vw,6.2rem)">Make the Most of <span class="g">2026</span></h1>
+  <p class="lede rv" style="--i:3">Mindset, the Christmas campaign, the Host App, weekly leaderboards and January 15.</p>
+  <span class="cue rv" style="--i:4"><i></i>Scroll, or press the down arrow</span>
+</div></section>
+
+
+<!-- AGENDA -->
+<section class="slide alt"><div class="wrap stack">
+  <p class="eyebrow rv">Agenda</p>
+  <h2 class="rv" style="--i:1">What we will cover</h2>
+  <div class="hl" style="margin-top:14px">
+    <div class="card rv" style="--i:2"><span class="agn g">01</span><h3>Habits and mindset</h3><p>What effective Hosts do every day.</p></div>
+    <div class="card rv" style="--i:3"><span class="agn g">02</span><h3>The Christmas campaign</h3><p>How to use it to grow your income.</p></div>
+    <div class="card rv" style="--i:4"><span class="agn g">03</span><h3>Buenas Host App</h3><p>Now in Beta. What it does for you.</p></div>
+    <div class="card rv" style="--i:5"><span class="agn g">04</span><h3>Christmas Leaderboard</h3><p>Weekly cash prizes for Hosts and Master Hosts.</p></div>
+    <div class="card rv" style="--i:6"><span class="agn g">05</span><h3>January 15</h3><p>The Buenas event at MOA Arena.</p></div>
+  </div>
+</div></section>
+
+<!-- S1 · DIVIDER -->
+<style>
+.sec-n{font-family:var(--f-display);font-weight:800;font-size:clamp(5rem,18vw,12rem);line-height:.85;letter-spacing:-.05em;opacity:.9}
+</style>
+<section class="slide glow left"><div class="wrap stack">
+  <p class="sec-n g rv">01</p>
+  <h2 class="rv" style="--i:1">Daily habits and mindset of <span class="g">effective Hosts</span></h2>
+  <div class="chips rv" style="--i:2"><span class="chip">Mindset</span><span class="chip">Habits</span><span class="chip">Company support</span></div>
+</div></section>
+
+<!-- WHY -->
+<style>
+.why{display:flex;align-items:center;gap:clamp(12px,3vw,28px);flex-wrap:wrap;font-family:var(--f-display);font-weight:800;font-size:clamp(2rem,6vw,3.5rem);line-height:1}
+.why .arrow{height:4px;flex:0 0 clamp(60px,14vw,160px);background:var(--ink-3);border-radius:2px;position:relative;overflow:visible}
+.why .arrow b{position:absolute;inset:0;background:var(--grad);border-radius:2px;transform-origin:0 50%}
+.why .arrow::after{content:"";position:absolute;right:-2px;top:-6px;width:14px;height:14px;border-top:4px solid #FF2A00;border-right:4px solid #FF2A00;transform:rotate(45deg);border-radius:2px}
+html.js .why .arrow b{transform:scaleX(0);transition:transform 1.1s cubic-bezier(.3,.7,.2,1) .7s}
+html.js .in .why .arrow b{transform:scaleX(1)}
+html.js .why .how{opacity:.25;transition:opacity .6s 1.6s}
+html.js .in .why .how{opacity:1}
+.why small{display:block;font-family:var(--f-body);font-weight:500;font-size:var(--s-sm);color:var(--mute);margin-top:8px;letter-spacing:0}
+.success{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.succ{margin:0;border-radius:20px;overflow:hidden;background:var(--ink);position:relative;aspect-ratio:16/9}
+.succ .art{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,rgba(247,148,29,.22),transparent 65%)}
+.succ .art svg{width:34%;fill:none;stroke:url(#gg48);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.succ img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.succ figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 18px 14px;font-family:var(--f-display);font-weight:700;font-size:1.150rem;background:linear-gradient(0deg,rgba(35,27,35,.92),transparent)}
+</style>
+<section class="slide alt"><div class="wrap stack">
+  <p class="eyebrow rv">Mindset 1 · Refresher</p>
+  <h2 class="rv" style="--i:1">Why did you join Buenas?</h2>
+  <div class="why rv" style="--i:2">
+    <div><span class="g">WHY</span><small>Clear</small></div>
+    <span class="arrow"><b></b></span>
+    <div class="how"><span>HOW</span><small>Easy</small></div>
+  </div>
+  <p class="lede rv" style="--i:3">When your Why is clear, the How gets easy.</p>
+  <div class="success">
+    <figure class="succ rv" style="--i:4" data-slot="success-house"><img src="assets/why-home.jpg" alt="A family standing at the gate of their own modest home"><figcaption>A home of your own</figcaption></figure>
+    <figure class="succ rv" style="--i:5" data-slot="success-cars"><img src="assets/why-car.jpg" alt="A father and child holding hands, walking to the family car"><figcaption>No more commute for your family</figcaption></figure>
+    <figure class="succ rv" style="--i:6" data-slot="success-time"><img src="assets/why-parents.jpg" alt="A young man with his arms around his elderly parents"><figcaption>Retire your parents</figcaption></figure>
+  </div>
+</div></section>
+
+<!-- FOUNDATION -->
+<style>
+.fd{display:grid;gap:clamp(28px,5vw,64px);grid-template-columns:1fr;align-items:center}
+@media(min-width:860px){.fd{grid-template-columns:1fr 1fr}}
+.fd-vis{max-width:420px;width:100%;margin-inline:auto}
+.sky{height:clamp(200px,32vh,280px);display:flex;justify-content:center;align-items:flex-end;position:relative}
+.tower{width:128px;height:100%;border-radius:10px 10px 0 0;border:3px solid var(--ink);box-shadow:0 0 0 2px var(--orange);
+  background:repeating-linear-gradient(90deg,transparent 0 18px,rgba(35,27,35,.9) 18px 26px),repeating-linear-gradient(0deg,rgba(35,27,35,.9) 0 10px,transparent 10px 30px),linear-gradient(0deg,#FF2A00,#F7941D,#FFD700)}
+html.js .tower{height:10%;transition:height 2.6s cubic-bezier(.3,.7,.2,1) .5s}
+html.js .in .tower{height:100%}
+.flag{position:absolute;top:-6px;left:50%;transform:translate(-50%,-100%);white-space:nowrap;font-family:var(--f-display);font-weight:700;font-size:var(--s-sm);background:var(--grad);color:var(--ink);padding:6px 14px;border-radius:99px}
+html.js .flag{opacity:0;transition:opacity .6s 3s}
+html.js .in .flag{opacity:1}
+.ground{height:4px;background:var(--mute);border-radius:2px;position:relative}
+.ground::after{content:"GROUND";position:absolute;right:0;top:-20px;font-size:.65rem;letter-spacing:.14em;color:var(--mute)}
+.layers{display:flex;flex-direction:column;gap:6px;padding:6px 14% 0}
+.ly{background:var(--ink-3);border-left:4px solid var(--orange);border-radius:8px;padding:10px 14px;font-family:var(--f-display);font-weight:600;font-size:var(--s-sm)}
+html.js .ly{opacity:0;transform:translateY(-14px);transition:opacity .5s,transform .5s;transition-delay:calc(.5s + var(--i)*.5s)}
+html.js .in .ly{opacity:1;transform:none}
+.pair{display:flex;flex-direction:column;gap:14px;margin-top:6px}
+.pair div{display:flex;gap:14px;align-items:center;font-size:var(--s-lg)}
+.pair b{font-family:var(--f-display)}
+</style>
+<section class="slide glow"><div class="wrap fd">
+  <div class="stack">
+    <p class="eyebrow rv">Mindset 2 · Foundation</p>
+    <h2 class="rv" style="--i:1">Know your business</h2>
+    <p class="lede rv" style="--i:2">The deeper the foundation, the higher the building can go.</p>
+    <div class="pair rv" style="--i:3">
+      <div><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 4v16"/><path d="M6 14l6 6 6-6"/></svg></span><span><b>Deeper</b> knowledge of Buenas</span></div>
+      <div><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 20V4"/><path d="M6 10l6-6 6 6"/></svg></span><span><b>Higher</b> success: time and financial freedom</span></div>
+    </div>
+  </div>
+  <div class="fd-vis rv" style="--i:2">
+    <div class="sky"><span class="flag">Time &amp; financial freedom</span><div class="tower"></div></div>
+    <div class="ground"></div>
+    <div class="layers">
+      <div class="ly" style="--i:0">Business model</div>
+      <div class="ly" style="--i:1">Marketing strategy</div>
+      <div class="ly" style="--i:2">Player experience and benefits</div>
+      <div class="ly" style="--i:3">Promotions</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- SONG -->
+<style>
+.song{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.eq{display:flex;align-items:flex-end;gap:5px;height:56px}
+.eq i{flex:1;border-radius:3px;background:var(--ink-3);height:22%}
+.eq i.on{background:var(--grad);background:linear-gradient(0deg,#FF2A00,#F7941D,#FFD700);height:100%;transform-origin:50% 100%;animation:eq 1.1s ease-in-out infinite alternate;animation-delay:calc(var(--k)*-.17s)}
+@keyframes eq{0%{transform:scaleY(.3)}100%{transform:scaleY(1)}}
+.song .n{font-family:var(--f-display);font-weight:700;color:var(--orange);font-size:var(--s-sm);letter-spacing:.06em;text-transform:uppercase}
+.takeaway{border-left:4px solid var(--orange);padding:6px 0 6px 18px;font-size:var(--s-lg);max-width:46ch}
+</style>
+<section class="slide alt"><div class="wrap stack">
+  <p class="eyebrow rv">Repetition</p>
+  <h2 class="rv" style="--i:1">It is like learning a song</h2>
+  <div class="song" style="margin-top:10px">
+    <div class="card rv" style="--i:2"><div class="eq"><i class="on" style="--k:1"></i><i class="on" style="--k:2"></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="n">1st time</span><h3>You like it</h3><p>But you cannot sing along yet.</p></div>
+    <div class="card rv" style="--i:3"><div class="eq"><i class="on" style="--k:1"></i><i class="on" style="--k:2"></i><i class="on" style="--k:3"></i><i class="on" style="--k:4"></i><i></i><i></i><i></i><i></i></div><span class="n">2nd time</span><h3>You hum it</h3><p>The tune starts to stick.</p></div>
+    <div class="card rv" style="--i:4"><div class="eq"><i class="on" style="--k:1"></i><i class="on" style="--k:2"></i><i class="on" style="--k:3"></i><i class="on" style="--k:4"></i><i class="on" style="--k:5"></i><i class="on" style="--k:6"></i><i></i><i></i></div><span class="n">3rd time</span><h3>You sing the chorus</h3><p>The main part is yours now.</p></div>
+    <div class="card rv" style="--i:5"><div class="eq"><i class="on" style="--k:1"></i><i class="on" style="--k:2"></i><i class="on" style="--k:3"></i><i class="on" style="--k:4"></i><i class="on" style="--k:5"></i><i class="on" style="--k:6"></i><i class="on" style="--k:7"></i><i class="on" style="--k:8"></i></div><span class="n">4th time onward</span><h3>You sing the whole song</h3><p>No lyrics sheet needed.</p></div>
+  </div>
+  <p class="takeaway rv" style="--i:6">The more presentations and trainings you attend, the easier the business gets.</p>
+  <div class="chips rv" style="--i:7"><span class="chip">Habit: put the presentations and trainings on your schedule</span></div>
+</div></section>
+
+<!-- NEW INDUSTRY -->
+<style>
+.steps{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));counter-reset:s}
+.steps .card{position:relative}
+.big{font-size:var(--s-3xl)!important;font-weight:800!important;line-height:1!important;letter-spacing:-.035em}
+</style>
+<section class="slide glow left"><div class="wrap stack">
+  <p class="eyebrow rv">A new industry</p>
+  <h2 class="big rv" style="--i:1">First to commit,<br><span class="g">first to reap.</span></h2>
+  <div class="steps" style="margin-top:16px">
+    <div class="card rv" style="--i:2"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 9.5l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1z"/></svg></span><h3>This industry is new</h3><p>It is fine if you do not fully understand it yet.</p></div>
+    <div class="card rv" style="--i:3"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><h3>Take it seriously</h3><p>Di baleng part-time, basta full-time attitude.</p></div>
+    <div class="card rv" style="--i:4"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 5-3 8-8 7z"/><path d="M12 15c0-3-2-5-7-5 0 4 3 6 7 5z"/></svg></span><h3>Reap first</h3><p>First to understand the business is the first to earn.</p></div>
+  </div>
+</div></section>
+
+<!-- HABITS -->
+<style>
+.habits{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.habit{flex-direction:row;align-items:center;gap:16px;padding:18px 20px}
+.habit .k{font-family:var(--f-display);font-weight:800;font-size:2rem;line-height:1;width:1.2em;flex:0 0 auto}
+.habit h3{font-size:1.15rem}
+.habit p{font-size:var(--s-sm)}
+</style>
+<section class="slide alt"><div class="wrap stack">
+  <p class="eyebrow rv">Habits of a successful Buenas Host</p>
+  <h2 class="rv" style="--i:1">What successful Hosts do, <span class="g">every day and every week</span></h2>
+  <div class="habits" style="margin-top:10px">
+    <div class="card habit rv" style="--i:2"><span class="k g">1</span><span class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.3 5 2.7 5 5.8"/></svg></span><div><h3>Meet with your team</h3><p>Daily and weekly</p></div></div>
+    <div class="card habit rv" style="--i:3"><span class="k g">2</span><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l7-7"/><path d="M16 5h3v3"/></svg></span><div><h3>Set your goals</h3><p>Your target income, and your team's</p></div></div>
+    <div class="card habit rv" style="--i:4"><span class="k g">3</span><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15l3 3 5-5"/></svg></span><div><h3>Set your schedule</h3><p>4PM and 8PM online presentations, plus trainings</p></div></div>
+    <div class="card habit rv" style="--i:5"><span class="k g">4</span><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg></span><div><h3>Bond with your team</h3><p>Get to know each other</p></div></div>
+    <div class="card habit rv" style="--i:6"><span class="k g">5</span><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><div><h3>Assess your activities</h3><p>Weekly and monthly</p></div></div>
+  </div>
+</div></section>
+
+<!-- SCHEDULE -->
+<style>
+.times{display:flex;flex-wrap:wrap;gap:16px}
+.time{background:var(--ink-2);border-radius:24px;padding:22px 28px;display:flex;align-items:center;gap:18px}
+.time b{font-family:var(--f-display);font-weight:800;font-size:clamp(2.2rem,6vw,3.6rem);line-height:1}
+.clock{width:56px;height:56px}
+.clock circle{fill:none;stroke:var(--ink-3);stroke-width:3}
+.clock path{fill:none;stroke:url(#gg);stroke-width:2.4;stroke-linecap:round}
+.clock .hand{transform-origin:12px 12px;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.regions{display:flex;flex-wrap:wrap;gap:12px}
+.region{display:inline-flex;align-items:center;gap:10px;background:var(--ink-2);border-radius:99px;padding:10px 20px 10px 14px;font-family:var(--f-display);font-weight:600}
+.region i{width:12px;height:12px;border-radius:50%;background:var(--orange);position:relative}
+.region i::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--orange);animation:ping 1.8s ease-out infinite;animation-delay:calc(var(--k)*.4s)}
+@keyframes ping{0%{transform:scale(.5);opacity:1}100%{transform:scale(1.5);opacity:0}}
+</style>
+<section class="slide glow"><div class="wrap stack">
+  <p class="eyebrow rv">Take it seriously</p>
+  <h2 class="rv" style="--i:1">Give full commitment to the thing that <span class="g">can change your life</span></h2>
+  <div class="times rv" style="--i:2">
+    <div class="time"><svg class="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path class="hand" d="M12 12V6"/><path d="M12 12l4 2.500"/></svg><div><b class="num">4:00 PM</b><p class="note">Online presentation and training</p></div></div>
+    <div class="time"><svg class="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path class="hand" d="M12 12V6"/><path d="M12 12l-4 2.500"/></svg><div><b class="num">8:00 PM</b><p class="note">Online presentation and training</p></div></div>
+  </div>
+  <p class="eyebrow rv" style="--i:3;margin-top:14px">Mass presentations by the Buenas Speakers' Team</p>
+  <div class="regions rv" style="--i:4">
+    <span class="region"><i style="--k:0"></i>Luzon</span><span class="region"><i style="--k:1"></i>Visayas</span><span class="region"><i style="--k:2"></i>Mindanao</span>
+  </div>
+  <p class="takeaway rv" style="--i:5">Maximize it. Invite your prospects to the presentations in their area.</p>
+</div></section>
+
+<!-- ACADEMY -->
+<section class="slide alt"><div class="wrap two w64">
+  <div class="stack">
+    <p class="eyebrow rv">Buenas Academy</p>
+    <h2 class="rv" style="--i:1">Learn the business <span class="g">from A to Z</span></h2>
+    <p class="lede rv" style="--i:2;max-width:46ch">Short videos you can watch to get better at this business.</p>
+    <div class="stack" style="gap:10px">
+      <div class="card mini rv" style="--i:3"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.500v5l4.500-2.500z"/></svg></span><div><h3>Short videos</h3><p>Easy to finish, even on a busy day.</p></div></div>
+      <div class="card mini rv" style="--i:4"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 19V6a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2"/><path d="M9 8h6M9 12h6"/></svg></span><div><h3>The business, from A to Z</h3><p>Everything you need to know to do this well.</p></div></div>
+      <div class="card mini rv" style="--i:5"><span class="ico"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.300-5.700"/><path d="M20 4v5h-5"/></svg></span><div><h3>Watch again, anytime</h3><p>Like the song. The more you repeat it, the easier it gets.</p></div></div>
+    </div>
+  </div>
+  <div class="phones rv" style="--i:3"><div class="phone shot"><img src="assets/academy.jpg" alt="Buenas Academy, Training tab"></div></div>
+</div></section>
+
+<!-- SUPPORT -->
+<style>
+.badge{align-self:flex-start;font-family:var(--f-display);font-weight:700;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;background:var(--grad);color:var(--ink);border-radius:99px;padding:3px 10px}
+.card.hot{box-shadow:0 0 0 1.5px var(--orange)}
+</style>
+<section class="slide alt"><div class="wrap stack">
+  <p class="eyebrow rv">Company support</p>
+  <h2 class="h-sm rv" style="--i:1">What Buenas gives you <span class="g">for your growth</span></h2>
+  <div class="grid" style="margin-top:10px">
+    <div class="card rv" style="--i:2"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.500" y="13" width="4" height="6" rx="1.500"/><rect x="17.500" y="13" width="4" height="6" rx="1.500"/><path d="M19.500 19c0 1.700-2 2.500-5 2.500"/></svg></span><h3>Telemarketing</h3><p>For your players' reactivation and retention.</p></div>
+    <div class="card rv" style="--i:3"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 10h8M8 13h5"/></svg></span><h3>SMS Blast</h3><p>Messages sent straight to players.</p></div>
+    <div class="card rv" style="--i:4"><span class="ico"><svg viewBox="0 0 24 24"><rect x="6.500" y="2.500" width="11" height="19" rx="2.500"/><path d="M10.500 18.500h3"/><path d="M9.500 8h5M9.500 11h5"/></svg></span><h3>Buenas Host App</h3><p>Buenas Tools and Buenas Academy. Now in Beta.</p></div>
+    <div class="card hot rv" style="--i:5"><span class="badge">Running now</span><span class="ico"><svg viewBox="0 0 24 24"><rect x="3.500" y="9" width="17" height="11" rx="2"/><path d="M2.500 9h19V6.500h-19zM12 6.500V20"/><path d="M12 6.500c-1-3-5-3.500-5-1.500s3 1.500 5 1.500zm0 0c1-3 5-3.500 5-1.500s-3 1.500-5 1.500z"/></svg></span><h3>Pag Buenas ka, Buenas ka!</h3><p>The Christmas campaign. Something to offer your players, so they can invite friends.</p></div>
+  </div>
+  <div class="chips rv" style="--i:6"><span class="chip">Next: how to use the campaign and the Host App</span></div>
+</div></section>
+
+<style>
+.php{font-family:var(--f-body);font-weight:700}
+.h-sm{font-size:var(--s-xl)!important}
+.agn{font-family:var(--f-display);font-weight:800;font-size:2.2rem;line-height:1}
+.tag2{font-family:var(--f-display);font-weight:700;color:var(--orange);font-size:var(--s-xs);letter-spacing:.12em;text-transform:uppercase}
+.two{display:grid;gap:clamp(20px,4vw,48px);grid-template-columns:1fr;align-items:center}
+@media(min-width:880px){.two{grid-template-columns:1fr 1fr}.two.w46{grid-template-columns:.85fr 1.15fr}.two.w64{grid-template-columns:1.25fr .75fr}}
+
+/* campaign loop */
+.loop{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.lp{position:relative;animation:lpOn 8s infinite;animation-delay:calc(var(--n)*2s)}
+.lp .k{font-family:var(--f-display);font-weight:800;font-size:1.9rem;line-height:1}
+.lp h3{font-size:1.14rem}
+.lp p{font-size:var(--s-sm)}
+@keyframes lpOn{0%,22%{box-shadow:0 0 0 2px var(--orange),0 12px 40px -18px rgba(247,148,29,.7)}27%,100%{box-shadow:0 0 0 0 transparent}}
+@media(min-width:960px){.lp:not(:last-child)::after{content:"";position:absolute;right:-14px;top:50%;width:10px;height:10px;border-top:3px solid var(--orange);border-right:3px solid var(--orange);transform:translateY(-50%) rotate(45deg);z-index:2}}
+.lp-back{margin:0 10%;height:22px;border:2px dashed #6A5968;border-top:0;border-radius:0 0 22px 22px;position:relative}
+.lp-back span{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);background:var(--ink-2);padding:0 14px;font-size:var(--s-xs);color:var(--mute);white-space:nowrap}
+
+/* offer */
+.kv{margin:0;border-radius:20px;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.08),0 30px 60px -30px rgba(0,0,0,.8)}
+.kv img{width:100%;display:block}
+html.js .kv img{transform:scale(1.08);transition:transform 1.6s cubic-bezier(.3,.7,.2,1) .2s}
+html.js .in .kv img{transform:none}
+.bigp{font-family:var(--f-display);font-weight:800;font-size:clamp(3.4rem,11vw,7rem);line-height:.9;letter-spacing:-.04em}
+.prizes{display:flex;flex-wrap:wrap;gap:8px}
+.prizes .chip{font-family:var(--f-display);font-weight:600}
+.mini{flex-direction:row;align-items:center;gap:14px;padding:12px 18px}
+.mini h3{font-size:1.1rem}
+.mini p{font-size:var(--s-sm)}
+
+/* calculator */
+.calc{gap:14px;padding:22px 24px}
+.sl{display:flex;flex-direction:column;gap:6px;font-size:var(--s-sm);color:var(--mute)}
+.sl>span{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.sl b{font-family:var(--f-display);font-size:1.15rem;color:var(--paper);white-space:nowrap}
+.sl input{width:100%;accent-color:var(--orange);height:26px;margin:0}
+.vr{display:grid;grid-template-columns:9.5rem 1fr 8rem;gap:12px;align-items:center;font-size:var(--s-sm);color:var(--mute)}
+.vr>b{font-family:var(--f-display);font-size:1.25rem;text-align:right;color:var(--paper)}
+.vb{height:18px;background:var(--ink);border-radius:9px;overflow:hidden}
+.vb i{display:block;height:100%;width:var(--w);border-radius:9px;background:var(--ink-3);transform-origin:0 50%}
+.vr.on .vb i{background:var(--grad)}
+.vr.on{color:var(--paper)}
+html.js .vb i{transform:scaleX(0);transition:transform 1s cubic-bezier(.3,.7,.2,1) .5s}
+html.js .in .vb i{transform:scaleX(1)}
+.extra{display:flex;justify-content:space-between;align-items:center;background:var(--ink);border-radius:14px;padding:10px 16px;box-shadow:0 0 0 1.5px var(--orange)}
+.extra b{font-family:var(--f-display);font-weight:800;font-size:1.6rem}
+@media(max-width:520px){.vr{grid-template-columns:1fr 5.6rem}.vr .vb{grid-column:1/-1;order:3}}
+
+/* old vs new thinking */
+.tk{display:grid;gap:10px}
+.tkr{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:820px){.tkr{grid-template-columns:1fr 34px 1.15fr;align-items:center}}
+.tko,.tkn{border-radius:16px;padding:13px 18px;font-size:var(--s-sm);line-height:1.4}
+.tko{background:var(--ink);color:var(--mute);text-decoration:line-through;text-decoration-color:rgba(255,80,60,.7)}
+.tkn{background:var(--ink);box-shadow:0 0 0 1.5px var(--orange);font-weight:600;font-size:var(--s-md)}
+.tka{display:none;width:14px;height:14px;border-top:3px solid var(--orange);border-right:3px solid var(--orange);transform:rotate(45deg);justify-self:center}
+@media(min-width:820px){.tka{display:block}}
+.tkh{font-family:var(--f-display);font-weight:700;font-size:var(--s-xs);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:0 6px}
+.tkh.n{color:var(--orange)}
+
+/* host app */
+.phone{width:min(204px,42vw);aspect-ratio:9/18.5;border-radius:34px;border:3px solid #55465A;background:#171217;padding:9px;flex:0 0 auto;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.phone .ph{height:100%;min-height:0;border-radius:25px;padding:10px}
+.phones{display:flex;gap:18px;justify-content:center;align-items:center}
+.phone.shot{aspect-ratio:auto}
+.phone.shot img{width:100%;display:block;border-radius:25px}
+.phones.duo .phone{width:min(182px,40vw)}
+.phones:not(.duo) .phone.shot{width:min(246px,56vw)}
+.phones .phone:nth-child(2){margin-top:44px}
+.feat{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.beta{align-self:flex-start;font-family:var(--f-display);font-weight:700;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;background:var(--grad);color:var(--ink);border-radius:99px;padding:4px 12px}
+
+/* leaderboards */
+.stats{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.stat{padding:18px 22px;gap:4px}
+.stat b{font-family:var(--f-display);font-weight:800;font-size:clamp(2rem,4.6vw,3rem);line-height:1.05}
+.weeks{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.wk{background:var(--ink-2);border-radius:16px;padding:12px 16px;border-top:3px solid var(--orange)}
+.wk b{display:block;font-family:var(--f-display);font-size:1.05rem}
+.wk span{font-size:var(--s-sm);color:var(--mute)}
+.alt .wk{background:var(--ink)}
+.rules{gap:12px;padding:22px 24px}
+.rules h3{font-size:1.2rem}
+.eqn{font-family:var(--f-display);font-weight:600;font-size:1.05rem;line-height:1.45}
+.capline{display:flex;gap:12px;align-items:center;background:var(--ink);border-radius:14px;padding:12px 16px;border-left:4px solid var(--orange)}
+.alt .capline{background:var(--ink-2)}
+.capline b{font-family:var(--f-display);font-weight:800;font-size:1.5rem;white-space:nowrap}
+.capline span{font-size:var(--s-sm);color:var(--mute)}
+.ck{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ck li{display:flex;gap:12px;align-items:flex-start;font-size:var(--s-md);line-height:1.35}
+.ck li::before{content:"";flex:0 0 22px;height:22px;border-radius:50%;margin-top:1px;background:var(--grad) ;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zm-1.6 15.6L5.8 12l1.7-1.7 2.9 2.9 6.1-6.1 1.7 1.7z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zm-1.6 15.6L5.8 12l1.7-1.7 2.9 2.9 6.1-6.1 1.7 1.7z'/%3E%3C/svg%3E") center/contain no-repeat}
+.ck b{font-family:var(--f-display)}
+.ck small{display:block;color:var(--mute);font-size:var(--s-xs);margin-top:2px}
+.soon{display:inline-block;font-family:var(--f-display);font-weight:700;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;border:1.5px solid var(--orange);color:var(--orange);border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+
+/* Christmas leaderboard theme */
+.xmas{background:radial-gradient(90% 70% at 85% 0%,rgba(255,200,0,.2),transparent 60%),radial-gradient(80% 60% at 0% 100%,rgba(255,60,30,.18),transparent 60%),linear-gradient(170deg,#6a0c15 0%,#3b0c14 50%,#251a22 100%)}
+.xmas.b{background:radial-gradient(90% 70% at 10% 0%,rgba(255,200,0,.18),transparent 60%),radial-gradient(80% 60% at 100% 100%,rgba(255,60,30,.2),transparent 60%),linear-gradient(190deg,#5e0b14 0%,#360b13 50%,#251a22 100%)}
+.xmas::before{content:"";position:absolute;left:0;right:0;top:-240px;bottom:0;pointer-events:none;opacity:.5;background-image:radial-gradient(2px 2px at 30px 40px,#fff,transparent),radial-gradient(1.6px 1.6px at 140px 120px,#fff,transparent),radial-gradient(2.4px 2.4px at 90px 200px,#FFE9A8,transparent),radial-gradient(1.4px 1.4px at 205px 60px,#fff,transparent),radial-gradient(1.8px 1.8px at 180px 180px,#fff,transparent);background-size:240px 240px;animation:snow 18s linear infinite}
+@keyframes snow{to{transform:translateY(240px)}}
+.xmas::after{content:"";position:absolute;left:0;right:0;top:58px;height:18px;pointer-events:none;background:radial-gradient(circle at 12px 11px,#FFD700 0 4px,transparent 5px) 0 0/72px 18px repeat-x,radial-gradient(circle at 36px 13px,#FF3B30 0 4px,transparent 5px) 0 0/72px 18px repeat-x,radial-gradient(circle at 60px 11px,#fff 0 3.5px,transparent 4.5px) 0 0/72px 18px repeat-x,linear-gradient(rgba(255,215,0,.35),rgba(255,215,0,.35)) 0 6px/100% 1px no-repeat;filter:drop-shadow(0 0 6px rgba(255,200,80,.75));animation:twinkle 1.8s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.55}to{opacity:1}}
+.xmas .g{background:linear-gradient(90deg,#FFF1A8,#FFD700 45%,#F7B21D);-webkit-background-clip:text;background-clip:text;color:transparent}
+.xmas .eyebrow{color:var(--gold);display:inline-flex;align-items:center;gap:8px}
+.xmas .eyebrow::before{content:"";width:13px;height:13px;flex:0 0 13px;background:var(--gold);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l3.1 6.9 7.4.7-5.6 4.9 1.7 7.3L12 17.5l-6.6 3.8 1.7-7.3L1.5 9.1l7.4-.7z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l3.1 6.9 7.4.7-5.6 4.9 1.7 7.3L12 17.5l-6.6 3.8 1.7-7.3L1.5 9.1l7.4-.7z'/%3E%3C/svg%3E") center/contain no-repeat}
+.xmas .card{background:rgba(35,27,35,.8)}
+.xmas .rrow,.xmas .capline{background:rgba(35,27,35,.88)}
+.xmas .team.win{box-shadow:0 0 0 2px var(--gold)}
+.xmas .card.hot{box-shadow:0 0 0 1.5px var(--gold)}
+.xbadge{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-family:var(--f-display);font-weight:700;font-size:var(--s-xs);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);background:linear-gradient(90deg,#C8102E,#8a0d18);border:1.5px solid var(--gold);border-radius:99px;padding:6px 16px 6px 12px}
+.xbadge svg{width:15px;height:15px;fill:var(--gold)}
+.hat{position:relative;display:inline-block}
+.hat::before{content:"";position:absolute;left:-.24em;top:-.44em;width:1em;height:.75em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 48'%3E%3Cpath d='M8 38C14 16 30 4 50 6c6 1 9 6 8 12-6-4-12-4-16 0C34 24 30 32 30 38z' fill='%23D7141F'/%3E%3Crect x='4' y='34' width='34' height='11' rx='5.5' fill='%23fff'/%3E%3Ccircle cx='56' cy='20' r='6' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat;transform:rotate(-16deg)}
+.baubles{position:absolute;top:56px;right:max(24px,7vw);display:flex;gap:26px;align-items:flex-start;pointer-events:none;z-index:0}
+.baubles i{display:block;position:relative;width:var(--s);height:calc(var(--l) + var(--s));transform-origin:50% 0;animation:swing 3.2s ease-in-out infinite alternate;animation-delay:var(--d)}
+.baubles i::before{content:"";position:absolute;left:50%;top:0;width:1.5px;height:var(--l);background:rgba(255,215,0,.55)}
+.baubles i::after{content:"";position:absolute;left:0;bottom:0;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95) 0 7%,var(--c1) 24%,var(--c2) 100%);box-shadow:0 12px 30px -8px rgba(0,0,0,.6)}
+@keyframes swing{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@media(max-width:860px){.baubles{display:none}}
+.xst .stat{padding:12px 20px}
+.xst .stat b{font-size:clamp(1.7rem,3.4vw,2.2rem)}
+.gotw{display:flex;align-items:center;gap:16px;background:rgba(35,27,35,.85);border-radius:18px;padding:13px 20px;box-shadow:0 0 0 1.5px var(--gold)}
+.gotw b{font-family:var(--f-display);font-size:1.12rem;color:var(--gold);display:block}
+.gotw p{font-size:var(--s-sm);color:var(--paper)}
+.gifts{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));margin-top:8px}
+.gift{position:relative;border-radius:14px;padding:19px 16px 11px;background:linear-gradient(170deg,#D7141F,#8a0d18);box-shadow:0 14px 30px -16px rgba(0,0,0,.7)}
+.gift::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;border-radius:14px 14px 0 0;background:linear-gradient(90deg,#FFD700,#F7941D)}
+.gift svg{position:absolute;left:50%;top:-15px;width:44px;height:26px;transform:translateX(-50%)}
+.gift b{display:block;font-family:var(--f-display);font-size:1.1rem}
+.gift span{display:block;font-size:var(--s-sm);color:#FFE3C2}
+.gift em{display:block;margin-top:6px;font-style:normal;font-family:var(--f-display);font-weight:600;font-size:var(--s-xs);letter-spacing:.05em;text-transform:uppercase;color:var(--gold)}
+html.js .gift{opacity:0;transform:translateY(16px) rotate(-2deg);transition:opacity .5s,transform .6s cubic-bezier(.3,.7,.2,1);transition-delay:calc(.6s + var(--k)*.15s)}
+html.js .in .gift{opacity:1;transform:none}
+.xmas .pd .blk{position:relative;background:linear-gradient(180deg,#D7141F,#8a0d18);color:var(--paper)}
+.xmas .pd .blk::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:16%;transform:translateX(-50%);background:linear-gradient(180deg,#FFD700,#F7941D)}
+.xmas .pd.p1 .blk{background:linear-gradient(180deg,#FFE066,#FFD700 40%,#F7941D)}
+.xmas .pd.p1 .blk::before{background:linear-gradient(180deg,#E0182D,#A50F1F)}
+.pd .blk .n{position:relative;z-index:1}
+.xmas .pd .blk .n{width:40px;height:40px;border-radius:50%;background:#231B23;color:var(--gold);display:grid;place-items:center;font-size:1.15rem}
+.pd .bow{display:none}
+.xmas .pd .bow{display:block;position:absolute;left:50%;top:-22px;width:58px;height:34px;transform:translateX(-50%);z-index:2}
+.newb{display:inline-block;font-family:var(--f-display);font-weight:700;font-size:.62rem;letter-spacing:.1em;background:var(--grad);color:var(--ink);border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+
+/* cap comparison */
+.cmp{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.team{gap:8px;padding:20px 22px}
+.team.win{box-shadow:0 0 0 2px var(--orange)}
+.team h3{font-size:1.2rem;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bars{height:138px;display:flex;align-items:flex-end;gap:7px;position:relative;margin-top:26px;border-bottom:2px solid var(--ink-3)}
+.bars::after{content:"";position:absolute;left:0;right:0;bottom:62%;border-top:2px dashed var(--paper)}
+.bars::before{content:attr(data-cap);position:absolute;right:0;bottom:calc(62% + 6px);font-size:.66rem;letter-spacing:.1em;color:var(--paper);z-index:2}
+.bar2{flex:1;max-width:46px;min-height:5px;height:calc(var(--h)*62%);border-radius:6px 6px 0 0;background:linear-gradient(0deg,#FF2A00,#F7941D,#FFD700);transform-origin:50% 100%;position:relative}
+.bar2.over{height:100%;background:linear-gradient(0deg,#FF2A00 0,#F7941D 34%,#FFD700 62%,transparent 62%)}
+.bar2.over::before{content:"";position:absolute;left:0;right:0;top:0;height:38%;border:2px dashed #7A6878;border-bottom:0;border-radius:6px 6px 0 0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 6px,transparent 6px 12px)}
+html.js .bar2{transform:scaleY(0);transition:transform .8s cubic-bezier(.3,.7,.2,1);transition-delay:calc(.4s + var(--k)*70ms)}
+html.js .in .bar2{transform:scaleY(1)}
+.res{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:6px}
+.res span{font-size:var(--s-sm);color:var(--mute)}
+.res b{font-family:var(--f-display);font-weight:800;font-size:1.7rem}
+.team small{font-size:var(--s-xs);color:var(--mute)}
+
+/* podium */
+.podwrap{display:grid;gap:clamp(20px,4vw,48px);grid-template-columns:1fr;align-items:end}
+@media(min-width:880px){.podwrap{grid-template-columns:1.2fr .8fr}}
+.pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:12px;align-items:end;height:min(46vh,330px)}
+.pd{display:flex;flex-direction:column;justify-content:flex-end;height:100%;min-width:0}
+.pd .amt{font-family:var(--f-display);font-weight:800;font-size:clamp(1.15rem,2.9vw,2.1rem);line-height:1.1;display:flex;justify-content:center;margin-bottom:10px;white-space:nowrap}
+.pd .blk{height:var(--ph);border-radius:16px 16px 0 0;background:var(--ink-3);display:grid;place-items:start center;padding-top:14px;font-family:var(--f-display);font-weight:800;font-size:1.3rem;color:var(--mute);transform-origin:50% 100%}
+.pd.p1 .blk{background:linear-gradient(180deg,#FFD700,#F7941D 55%,#FF2A00);color:var(--ink)}
+.pd.p1 .amt{font-size:clamp(1.4rem,3.6vw,2.7rem)}
+html.js .pd .blk{transform:scaleY(0);transition:transform .9s cubic-bezier(.3,.7,.2,1);transition-delay:calc(.3s + var(--k)*.25s)}
+html.js .in .pd .blk{transform:scaleY(1)}
+html.js .pd .amt{opacity:0;transition:opacity .5s;transition-delay:calc(.9s + var(--k)*.25s)}
+html.js .in .pd .amt{opacity:1}
+.rest{display:flex;flex-direction:column;gap:12px}
+.rrow{display:flex;justify-content:space-between;align-items:center;background:var(--ink-2);border-radius:16px;padding:14px 20px;font-family:var(--f-display);font-weight:600}
+.alt .rrow{background:var(--ink)}
+.rrow b{font-size:1.5rem;font-weight:800}
+.tot{font-size:var(--s-sm);color:var(--mute)}
+.tot b{color:var(--paper);font-family:var(--f-display)}
+
+/* good to know + closing */
+.gk{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.gk .card{flex-direction:row;align-items:center;gap:14px;padding:15px 18px}
+.gk p{color:var(--paper);font-size:var(--s-sm);line-height:1.4}
+.kd{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+</style>
+<!-- S2 · CAMPAIGN -->
+<section class="slide glow left"><div class="wrap stack">
+  <p class="sec-n g rv">02</p>
+  <p class="eyebrow rv" style="--i:1">Pag Buenas ka, Buenas ka! · Christmas campaign</p>
+  <h2 class="rv" style="--i:2">A campaign is <span class="g">your tool to grow</span></h2>
+  <p class="takeaway rv" style="--i:3">"Kapag may ibinibigay ang Buenas sa players, 'yun ang best time para mag-invite. May maio-offer ka, kaya mas madaling mag-imbita."</p>
+</div></section>
+
+<section class="slide alt"><div class="wrap stack">
+  <p class="eyebrow rv">How the campaign works for you</p>
+  <h2 class="h-sm rv" style="--i:1">Buenas builds the offer. <span class="g">You bring in the players.</span></h2>
+  <div class="loop" style="margin-top:8px">
+    <div class="card lp rv" style="--i:2;--n:0"><span class="k g">1</span><span class="ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11" rx="2"/><path d="M2.5 9h19V6.5h-19zM12 6.5V20"/><path d="M12 6.5c-1-3-5-3.5-5-1.5s3 1.5 5 1.5zm0 0c1-3 5-3.5 5-1.5s-3 1.5-5 1.5z"/></svg></span><h3>Buenas builds the offer</h3><p>Raffle prizes, Buenas Coins, Buenas Deals and promos.</p></div>
+    <div class="card lp rv" style="--i:3;--n:1"><span class="k g">2</span><span class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"/><path d="M19 8v6M16 11h6"/></svg></span><h3>You invite with a real offer</h3><p>You have something to give, without spending your own money.</p></div>
+    <div class="card lp rv" style="--i:4;--n:2"><span class="k g">3</span><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9 9.5h6M9 13h6"/><path d="M12 3.5v2M12 18.5v2"/></svg></span><h3>The Buenas ecosystem keeps your players</h3><p>Coins to collect and Deals to redeem give them a reason to stay.</p></div>
+    <div class="card lp rv" style="--i:5;--n:3"><span class="k g">4</span><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><h3>Your income stays steady</h3><p>Your weekly Player Commission comes from players who stay active.</p></div>
+  </div>
+  <div class="lp-back rv" style="--i:6"><span>Every new campaign starts the loop again</span></div>
+  <p class="takeaway rv" style="--i:7;margin-top:4px">Your role is simple: bring in players. Buenas does the retention for you.</p>
+</div></section>
+
+<section class="slide glow"><div class="wrap stack" style="gap:14px">
+  <p class="eyebrow rv">What you can offer this Christmas</p>
+  <h2 class="h-sm rv" style="--i:1"><span class="g"><span class="php">₱</span>10M</span> in Christmas Raffle prizes</h2>
+  <div class="two" style="align-items:start">
+    <div class="stack" style="gap:12px">
+      <figure class="kv rv" style="--i:2"><img src="assets/christmas-kv.jpg" alt="Pag Buenas ka, Buenas ka! Christmas Raffles and Deals key visual, in partnership with JILI"></figure>
+      <div class="prizes rv" style="--i:3">
+        <span class="chip">Tesla Model Y L</span><span class="chip"><span class="php">₱</span>1,000,000 cash from JILI</span><span class="chip">3 Yamaha NMAX</span><span class="chip">5 iPhone 18 Pro Max</span><span class="chip">5 iPhone Duo</span>
+      </div>
+      <p class="note rv" style="--i:4">Say "may chance kang mabunot". Never promise a win. 21+ only. Maglaro nang may limit.</p>
+    </div>
+    <div class="stack" style="gap:12px">
+      <div class="card mini rv" style="--i:2"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 9V6.5a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1V9a3 3 0 0 0 0 6v2.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V15a3 3 0 0 0 0-6z"/><path d="M14.5 6v3M14.5 11v2M14.5 15v3"/></svg></span><div><h3>How players join</h3><p>Buenas Coins become raffle vouchers in Buenas Deals. 1 voucher = 1 entry, no limit.</p></div></div>
+      <div class="card mini hot rv" style="--i:3"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.500v9M7.500 12h9"/></svg></span><div><h3>Buenas PamasKoins</h3><p>Deposit <span class="php">₱</span>200 or more, get 100 Buenas Coins. That is 10 raffle vouchers. Once per player, until January 14.</p></div></div>
+      <div class="card mini rv" style="--i:3"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg></span><div><h3>JILI Coin Rush</h3><p>Double Buenas Coins on Fortune Garuda 500 and 1000, from JILI.</p></div></div>
+      <div class="card mini rv" style="--i:4"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><h3>Live draw on January 15</h3><p>At MOA Arena. Vouchers can be redeemed until January 14.</p></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="slide alt"><div class="wrap two w46">
+  <div class="stack">
+    <p class="eyebrow rv">Your Christmas boost</p>
+    <h2 class="rv" style="--i:1">Player Commission is <span class="g">25%</span></h2>
+    <p class="lede rv" style="--i:2">From the regular 20%, until January 14, 2027.</p>
+    <ul class="ck rv" style="--i:3">
+      <li><span><b>Same players, bigger commission.</b></span></li>
+      <li><span><b>More active players, even bigger.</b> The campaign gives you the offer to invite them.</span></li>
+    </ul>
+    <p class="note rv" style="--i:4">Sample computation only. GGR is the combined net of all your players and changes every week. This is not a guarantee of income.</p>
+  </div>
+  <div class="card calc rv" style="--i:2">
+    <span class="tag2">Try it: move the sliders</span>
+    <label class="sl"><span>Active players <b id="lblP">20</b></span><input type="range" id="inP" min="1" max="100" value="20" aria-label="Active players"></label>
+    <label class="sl"><span>Average GGR per player this week <b id="lblG"><span class="php">₱</span>10,000</b></span><input type="range" id="inG" min="1000" max="50000" step="1000" value="10000" aria-label="Average GGR per player this week"></label>
+    <div class="vr"><span>Regular 20%</span><div class="vb"><i style="--w:80%"></i></div><b id="outR"><span class="php">₱</span>40,000</b></div>
+    <div class="vr on"><span>This Christmas 25%</span><div class="vb"><i style="--w:100%"></i></div><b id="outC"><span class="php">₱</span>50,000</b></div>
+    <div class="extra"><span>Extra this week</span><b class="g" id="outX">+<span class="php">₱</span>10,000</b></div>
+    <p class="note">At this average, each new active player adds about <b id="outE" style="color:var(--paper)"><span class="php">₱</span>2,500</b> a week.</p>
+  </div>
+</div></section>
+
+<section class="slide glow left"><div class="wrap stack">
+  <p class="eyebrow rv">Baguhin ang mindset</p>
+  <h2 class="h-sm rv" style="--i:1;font-size:clamp(1.5rem,3.1vw,2.1rem)!important;max-width:none">Hindi lang 'to campaign. <span class="g">Kung gagamitin mo nang tama, makakatulong ito para mas lumaki ang income mo.</span></h2>
+  <div class="tk" style="margin-top:6px">
+    <div class="tkr rv" style="--i:2"><span class="tkh">Lumang mindset</span><span></span><span class="tkh n">Bagong mindset</span></div>
+    <div class="tkr rv" style="--i:3"><div class="tko">"May promo na naman ang Buenas, i-share ko na lang ang poster."</div><i class="tka"></i><div class="tkn">"May bago akong maio-offer. Sino'ng pwede kong imbitahan at balikan?"</div></div>
+    <div class="tkr rv" style="--i:4"><div class="tko">"Trabaho ng company ang promo."</div><i class="tka"></i><div class="tkn">"Ang Buenas ecosystem ang dahilan kaya nag-i-stay ang players. Ang trabaho ko, mag-invite."</div></div>
+    <div class="tkr rv" style="--i:5"><div class="tko">"Kailangan kong maghanap ng malalaking player."</div><i class="tka"></i><div class="tkn">"Mas maraming active players ang kailangan ko. Ang Buenas ecosystem ang magbibigay sa kanila ng dahilan para bumalik."</div></div>
+    <div class="tkr rv" style="--i:6"><div class="tko">"Pagkatapos ng Pasko, balik sa dati."</div><i class="tka"></i><div class="tkn">"Lahat ng player na ma-invite ko ngayong Pasko, player ko pa rin sa January."</div></div>
+  </div>
+</div></section>
+<!-- S3 · HOST APP -->
+<section class="slide alt"><div class="wrap two w64">
+  <div class="stack">
+    <p class="eyebrow rv">Section 3 · Buenas Host App</p>
+    <span class="beta rv" style="--i:1">Now in Beta</span>
+    <h2 class="h-sm rv" style="--i:2">The Buenas Host App <span class="g">is here</span></h2>
+    <p class="lede rv" style="--i:3;max-width:44ch">Your network and your earnings, all in one app.</p>
+    <div class="feat">
+      <div class="card mini rv" style="--i:4"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M12 7.5v4M12 11.5l-5.5 4.5M12 11.5l5.5 4.5"/></svg></span><div><h3>Monitor your network</h3><p>Your players and the Hosts you referred</p></div></div>
+      <div class="card mini rv" style="--i:5"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 4 8-9"/><path d="M14 7h6v6"/></svg></span><div><h3>Track your Player Commission</h3><p>What your players' activity earns you</p></div></div>
+      <div class="card mini rv" style="--i:6"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><div><h3>View your Host Override</h3><p>Your structure and Host Override commission</p></div></div>
+      <div class="card mini rv" style="--i:7"><span class="ico"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="13" rx="2.5"/><path d="M2.5 10h19"/></svg></span><div><h3>Request withdrawals <span class="soon">Coming soon</span></h3><p>Withdraw your commissions right in the app</p></div></div>
+    </div>
+  </div>
+  <div class="phones rv" style="--i:3"><div class="phone shot"><img src="assets/app-home.jpg" alt="Host App · Home"></div></div>
+</div></section>
+
+<section class="slide glow"><div class="wrap two w64">
+  <div class="stack">
+    <p class="eyebrow rv">Start using it today</p>
+    <h2 class="h-sm rv" style="--i:1">Use the Host App <span class="g">in place of the Agent Center</span></h2>
+    <div class="stack" style="gap:10px">
+      <div class="card mini rv" style="--i:2"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg></span><div><h3>Switch from the Agent Center</h3><p>From now on, use the Host App and not the Agent Center on the player website.</p></div></div>
+      <div class="card mini rv" style="--i:3"><span class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><div><h3>Built to make hosting easier</h3><p>The app is ready to use today. We made it to give you a better Host experience.</p></div></div>
+      <div class="card mini rv" style="--i:4"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 10h8M8 13h5"/></svg></span><div><h3>Tell us what you think</h3><p>Have a suggestion or a comment? Send it in the app, or chat with a Buenas representative there. We will keep improving it for you.</p></div></div>
+      <div class="card mini hot rv" style="--i:5"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><h3>Official launch: January 15, 2027</h3><p>At the Buenas event in MOA Arena.</p></div></div>
+    </div>
+  </div>
+  <div class="phones duo rv" style="--i:3"><div class="phone shot"><img src="assets/app-network.jpg" alt="Host App · Your network"></div><div class="phone shot"><img src="assets/app-earnings.jpg" alt="Host App · Earnings"></div></div>
+</div></section>
+<!-- S4 · LEADERBOARDS -->
+<section class="slide xmas"><div class="baubles" aria-hidden="true"><i style="--l:96px;--s:58px;--c1:#FFD700;--c2:#E08A12;--d:0s"></i><i style="--l:150px;--s:42px;--c1:#FF4A3D;--c2:#9A0F1C;--d:-1.3s"></i><i style="--l:58px;--s:34px;--c1:#FFFFFF;--c2:#D9CFD7;--d:-.7s"></i></div><div class="wrap stack" style="gap:16px">
+  <span class="xbadge rv"><svg viewBox="0 0 24 24"><path d="M12 1.5l3.1 6.9 7.4.7-5.6 4.9 1.7 7.3L12 17.5l-6.6 3.8 1.7-7.3L1.5 9.1l7.4-.7z"/></svg>Section 4 · Pag Buenas ka, Buenas ka!</span>
+  <h2 class="rv" style="--i:1;margin-top:12px"><span class="hat">C</span>hristmas <span class="g">Leaderboard</span></h2>
+  <p class="lede rv" style="--i:2;max-width:none">Weekly cash prizes this Christmas, for Hosts and Master Hosts.</p>
+  <div class="stats xst">
+    <div class="card stat rv" style="--i:3"><b class="g">4 weeks</b><p>December 13 to January 9</p></div>
+    <div class="card stat rv" style="--i:4"><b class="g">Top 5 win</b><p>Every week, on each leaderboard</p></div>
+    <div class="card stat rv" style="--i:5"><b class="g"><span class="php">₱</span>755,000</b><p>Every week, both leaderboards combined</p></div>
+  </div>
+  <div class="gotw rv" style="--i:6"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M8 10v4M6 12h4M15.5 11h.01M18 13h.01"/></svg></span><div><b>Buenas provides the Game of the Week</b><p>Buenas picks one game every week. Both leaderboards count valid bets on that game only.</p></div></div>
+  <div class="gifts rv" style="--i:7"><div class="gift" style="--k:0"><svg viewBox="0 0 48 28"><path d="M24 15C17 2 5 1 5 9s12 8 19 6z" fill="#FFD700"/><path d="M24 15c7-13 19-14 19-6s-12 8-19 6z" fill="#FFD700"/><circle cx="24" cy="15" r="4.5" fill="#F7941D"/></svg><b>Week 1</b><span>Dec 13 to 19</span><em>Game of the Week: abangan!</em></div><div class="gift" style="--k:1"><svg viewBox="0 0 48 28"><path d="M24 15C17 2 5 1 5 9s12 8 19 6z" fill="#FFD700"/><path d="M24 15c7-13 19-14 19-6s-12 8-19 6z" fill="#FFD700"/><circle cx="24" cy="15" r="4.5" fill="#F7941D"/></svg><b>Week 2</b><span>Dec 20 to 26</span><em>Game of the Week: abangan!</em></div><div class="gift" style="--k:2"><svg viewBox="0 0 48 28"><path d="M24 15C17 2 5 1 5 9s12 8 19 6z" fill="#FFD700"/><path d="M24 15c7-13 19-14 19-6s-12 8-19 6z" fill="#FFD700"/><circle cx="24" cy="15" r="4.5" fill="#F7941D"/></svg><b>Week 3</b><span>Dec 27 to Jan 2</span><em>Game of the Week: abangan!</em></div><div class="gift" style="--k:3"><svg viewBox="0 0 48 28"><path d="M24 15C17 2 5 1 5 9s12 8 19 6z" fill="#FFD700"/><path d="M24 15c7-13 19-14 19-6s-12 8-19 6z" fill="#FFD700"/><circle cx="24" cy="15" r="4.5" fill="#F7941D"/></svg><b>Week 4</b><span>Jan 3 to 9</span><em>Game of the Week: abangan!</em></div></div>
+</div></section>
+
+<section class="slide xmas b"><div class="wrap stack">
+  <p class="eyebrow rv">Christmas Leaderboard · Hosts</p>
+  <h2 class="h-sm rv" style="--i:1">For Hosts: <span class="g">highest team valid bet wins</span></h2>
+  <div class="two" style="align-items:stretch;margin-top:4px">
+    <div class="card rules rv" style="--i:2">
+      <span class="tag2">How you are ranked</span>
+      <p class="eqn" style="color:var(--paper)">Team valid bet = your valid bet + your direct players' valid bets, on the game of the week.</p>
+      <div class="capline"><b class="g"><span class="php">₱</span>100,000</b><span>is the most that counts per person, per week. Anything above is not counted.</span></div>
+      <p class="note">Players of the Hosts you referred do not count.</p>
+    </div>
+    <div class="card rules rv" style="--i:3">
+      <span class="tag2">To qualify each week</span>
+      <ul class="ck">
+        <li><span><b><span class="php">₱</span>100,000</b> team valid bet</span></li>
+        <li><span><b>5 active players</b><small>You or a direct player with a valid bet on the game of the week</small></span></li>
+        <li><span><b>1 new active direct player</b><span class="newb">NEW</span><small>A new one every week</small></span></li>
+      </ul>
+      <p class="note">The top 5 qualifying Hosts win that week's prizes.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="slide xmas"><div class="wrap stack">
+  <p class="eyebrow rv">How to rank higher as a Host</p>
+  <h2 class="h-sm rv" style="--i:1">More active players, <span class="g">not bigger bets</span></h2>
+  <div class="cmp" style="margin-top:4px">
+    <div class="card team rv" style="--i:2">
+      <h3>Team A <small>5 active players</small></h3>
+      <small>2 players at <span class="php">₱</span>250,000 · 3 players at <span class="php">₱</span>5,000</small>
+      <div class="bars" data-cap="CAP &#8369;100,000"><i class="bar2 over" style="--h:1.00;--k:0"></i><i class="bar2 over" style="--h:1.00;--k:1"></i><i class="bar2" style="--h:0.05;--k:2"></i><i class="bar2" style="--h:0.05;--k:3"></i><i class="bar2" style="--h:0.05;--k:4"></i></div>
+      <div class="res"><span>Counted team valid bet</span><b><span class="php">₱</span>215,000</b></div>
+    </div>
+    <div class="card team win rv" style="--i:3">
+      <h3>Team B <small>12 active players</small></h3>
+      <small>12 players at <span class="php">₱</span>30,000</small>
+      <div class="bars" data-cap="CAP &#8369;100,000"><i class="bar2" style="--h:0.30;--k:0"></i><i class="bar2" style="--h:0.30;--k:1"></i><i class="bar2" style="--h:0.30;--k:2"></i><i class="bar2" style="--h:0.30;--k:3"></i><i class="bar2" style="--h:0.30;--k:4"></i><i class="bar2" style="--h:0.30;--k:5"></i><i class="bar2" style="--h:0.30;--k:6"></i><i class="bar2" style="--h:0.30;--k:7"></i><i class="bar2" style="--h:0.30;--k:8"></i><i class="bar2" style="--h:0.30;--k:9"></i><i class="bar2" style="--h:0.30;--k:10"></i><i class="bar2" style="--h:0.30;--k:11"></i></div>
+      <div class="res"><span>Counted team valid bet</span><b class="g"><span class="php">₱</span>360,000</b></div>
+    </div>
+  </div>
+  <p class="takeaway rv" style="--i:4">Team A's players bet more, but Team B ranks higher. Each person counts only up to <span class="php">₱</span>100,000.</p>
+</div></section>
+
+<section class="slide xmas b"><div class="baubles" aria-hidden="true"><i style="--l:96px;--s:58px;--c1:#FFD700;--c2:#E08A12;--d:0s"></i><i style="--l:150px;--s:42px;--c1:#FF4A3D;--c2:#9A0F1C;--d:-1.3s"></i><i style="--l:58px;--s:34px;--c1:#FFFFFF;--c2:#D9CFD7;--d:-.7s"></i></div><div class="wrap stack">
+  <p class="eyebrow rv">Host Leaderboard · Prizes every week</p>
+  <h2 class="h-sm rv" style="--i:1">Top 1 Host takes <span class="g"><span class="php">₱</span>200,000</span> a week</h2>
+  <div class="podwrap" style="margin-top:6px">
+    <div class="pod">
+      <div class="pd p2" style="--k:1"><div class="amt"><span class="php">₱</span>100,000</div><div class="blk" style="--ph:56%"><span class="n">2</span></div></div>
+      <div class="pd p1" style="--k:2"><div class="amt"><span class="g"><span class="php">₱</span>200,000</span></div><div class="blk" style="--ph:78%"><svg class="bow" viewBox="0 0 48 28"><path d="M24 15C17 2 5 1 5 9s12 8 19 6z" fill="#E0182D"/><path d="M24 15c7-13 19-14 19-6s-12 8-19 6z" fill="#E0182D"/><path d="M24 15l-7 12M24 15l7 12" stroke="#E0182D" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="15" r="4.5" fill="#B10F1F"/></svg><span class="n">1</span></div></div>
+      <div class="pd p3" style="--k:0"><div class="amt"><span class="php">₱</span>50,000</div><div class="blk" style="--ph:40%"><span class="n">3</span></div></div>
+    </div>
+    <div class="rest rv" style="--i:3">
+      <div class="rrow"><span>Top 4</span><b><span class="php">₱</span>20,000</b></div>
+      <div class="rrow"><span>Top 5</span><b><span class="php">₱</span>10,000</b></div>
+      <p class="tot"><b><span class="php">₱</span>380,000</b> every week, for 4 weeks. <b><span class="php">₱</span>1.52M</b> in total for Hosts.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="slide xmas"><div class="wrap stack">
+  <p class="eyebrow rv">Christmas Leaderboard · Master Hosts</p>
+  <h2 class="h-sm rv" style="--i:1">For Master Hosts: <span class="g">highest team valid bet wins</span></h2>
+  <div class="two" style="align-items:stretch;margin-top:4px">
+    <div class="card rules rv" style="--i:2">
+      <span class="tag2">How you are ranked</span>
+      <p class="eqn" style="color:var(--paper)">Team valid bet = the valid bets of all your Hosts, on the game of the week.</p>
+      <p class="note">A Host's valid bet = the Host + their direct players.</p>
+      <div class="capline"><b class="g"><span class="php">₱</span>200,000</b><span>is the most that counts per Host, per week. Anything above is not counted.</span></div>
+    </div>
+    <div class="card rules rv" style="--i:3">
+      <span class="tag2">To qualify each week</span>
+      <ul class="ck">
+        <li><span><b>1 new direct Host</b> with at least <b><span class="php">₱</span>50,000</b> valid bets within the cutoff<small>A new Host every week</small></span></li>
+        <li><span>At least <b><span class="php">₱</span>200,000</b> team valid bets</span></li>
+      </ul>
+      <p class="note">The top 5 qualifying Master Hosts win that week's prizes.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="slide xmas b"><div class="wrap stack">
+  <p class="eyebrow rv">How to rank higher as a Master Host</p>
+  <h2 class="h-sm rv" style="--i:1">Highest valid bets = <span class="g">get more Hosts</span></h2>
+  <div class="cmp" style="margin-top:4px">
+    <div class="card team rv" style="--i:2">
+      <h3>Master Host A <small>3 Hosts</small></h3>
+      <small>3 Hosts at <span class="php">₱</span>500,000 each</small>
+      <div class="bars" data-cap="CAP &#8369;200,000"><i class="bar2 over" style="--h:1.00;--k:0"></i><i class="bar2 over" style="--h:1.00;--k:1"></i><i class="bar2 over" style="--h:1.00;--k:2"></i></div>
+      <div class="res"><span>Counted team valid bet</span><b><span class="php">₱</span>600,000</b></div>
+    </div>
+    <div class="card team win rv" style="--i:3">
+      <h3>Master Host B <small>8 Hosts</small></h3>
+      <small>8 Hosts at <span class="php">₱</span>150,000 each</small>
+      <div class="bars" data-cap="CAP &#8369;200,000"><i class="bar2" style="--h:0.75;--k:0"></i><i class="bar2" style="--h:0.75;--k:1"></i><i class="bar2" style="--h:0.75;--k:2"></i><i class="bar2" style="--h:0.75;--k:3"></i><i class="bar2" style="--h:0.75;--k:4"></i><i class="bar2" style="--h:0.75;--k:5"></i><i class="bar2" style="--h:0.75;--k:6"></i><i class="bar2" style="--h:0.75;--k:7"></i></div>
+      <div class="res"><span>Counted team valid bet</span><b class="g"><span class="php">₱</span>1,200,000</b></div>
+    </div>
+  </div>
+  <p class="takeaway rv" style="--i:4">A's Hosts bet more in total, but B ranks higher. Each Host counts only up to <span class="php">₱</span>200,000.</p>
+</div></section>
+
+<section class="slide xmas"><div class="baubles" aria-hidden="true"><i style="--l:96px;--s:58px;--c1:#FFD700;--c2:#E08A12;--d:0s"></i><i style="--l:150px;--s:42px;--c1:#FF4A3D;--c2:#9A0F1C;--d:-1.3s"></i><i style="--l:58px;--s:34px;--c1:#FFFFFF;--c2:#D9CFD7;--d:-.7s"></i></div><div class="wrap stack">
+  <p class="eyebrow rv">Master Host Leaderboard · Prizes every week</p>
+  <h2 class="h-sm rv" style="--i:1">Top 1 Master Host takes <span class="g"><span class="php">₱</span>200,000</span> a week</h2>
+  <div class="podwrap" style="margin-top:6px">
+    <div class="pod">
+      <div class="pd p2" style="--k:1"><div class="amt"><span class="php">₱</span>100,000</div><div class="blk" style="--ph:56%"><span class="n">2</span></div></div>
+      <div class="pd p1" style="--k:2"><div class="amt"><span class="g"><span class="php">₱</span>200,000</span></div><div class="blk" style="--ph:78%"><svg class="bow" viewBox="0 0 48 28"><path d="M24 15C17 2 5 1 5 9s12 8 19 6z" fill="#E0182D"/><path d="M24 15c7-13 19-14 19-6s-12 8-19 6z" fill="#E0182D"/><path d="M24 15l-7 12M24 15l7 12" stroke="#E0182D" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="15" r="4.5" fill="#B10F1F"/></svg><span class="n">1</span></div></div>
+      <div class="pd p3" style="--k:0"><div class="amt"><span class="php">₱</span>50,000</div><div class="blk" style="--ph:40%"><span class="n">3</span></div></div>
+    </div>
+    <div class="rest rv" style="--i:3">
+      <div class="rrow"><span>Top 4</span><b><span class="php">₱</span>15,000</b></div>
+      <div class="rrow"><span>Top 5</span><b><span class="php">₱</span>10,000</b></div>
+      <p class="tot"><b><span class="php">₱</span>375,000</b> every week, for 4 weeks. <b><span class="php">₱</span>1.5M</b> in total for Master Hosts.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="slide xmas b"><div class="wrap stack">
+  <p class="eyebrow rv">Christmas Leaderboard · Good to know</p>
+  <h2 class="h-sm rv" style="--i:1">The rules for <span class="g">both boards</span></h2>
+  <div class="gk" style="margin-top:4px">
+    <div class="card rv" style="--i:2"><span class="ico"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg></span><p>Every week starts from zero. You can win in more than one week.</p></div>
+    <div class="card rv" style="--i:3"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M8 10v4M6 12h4M15.5 11h.01M18 13h.01"/></svg></span><p>Only bets on the game of the week count. Buenas announces the game each week.</p></div>
+    <div class="card rv" style="--i:4"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9 9.5h6M9 13h6"/></svg></span><p>Real-money bets only. Bets made with bonus chips do not count.</p></div>
+    <div class="card rv" style="--i:5"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg></span><p>Tie? Whoever reached that valid bet first ranks higher.</p></div>
+    <div class="card rv" style="--i:6"><span class="ico"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span><p>Check your rank in the Host App.</p></div>
+    <div class="card rv" style="--i:7"><span class="ico"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><p>A Buenas representative contacts winners after each cutoff. Prizes are released after verification.</p></div>
+  </div>
+  <p class="note rv" style="--i:8">Help your players play within their limits. Pushing players to bet beyond their limits, or using fake or duplicate accounts, means disqualification. 21+ only.</p>
+</div></section>
+<section class="slide xmas"><div class="wrap two w64">
+  <div class="stack">
+    <p class="eyebrow rv">Christmas Leaderboard · Where to see your rank</p>
+    <h2 class="rv" style="--i:1">Your rank lives in the <span class="g">Host App</span></h2>
+    <p class="lede rv" style="--i:2;max-width:44ch">Hosts and Master Hosts see the Christmas Leaderboard rankings in the app.</p>
+    <div class="stack" style="gap:10px">
+      <div class="card mini rv" style="--i:3"><span class="ico"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4c0 3 1.5 4.5 3.5 4.5M17 6h3c0 3-1.5 4.5-3.5 4.5M12 14v4M8 20h8"/></svg></span><div><h3>See where you stand</h3><p>Open the app during the week to check your rank on your board.</p></div></div>
+      <div class="card mini hot rv" style="--i:4"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><h3>Be ready before Week 1</h3><p>Log in to the Host App before December 13.</p></div></div>
+    </div>
+  </div>
+  <div class="phones rv" style="--i:3"><div class="phone"><div class="ph" data-slot="app-leaderboard"><div><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></svg><b>Screenshot placeholder</b><small>Host App · Leaderboard</small></div></div></div></div>
+</div></section>
+
+<!-- S5 · EVENT -->
+<style>
+.ev{display:grid;gap:clamp(24px,5vw,56px);grid-template-columns:1fr;align-items:center}
+@media(min-width:900px){.ev{grid-template-columns:.9fr 1.1fr}}
+.date{font-family:var(--f-display);font-weight:800;font-size:clamp(3.4rem,11vw,7.5rem);line-height:.92;letter-spacing:-.04em}
+.date small{display:block;font-size:.32em;letter-spacing:.02em;color:var(--mute);font-weight:600;margin-top:10px}
+.ev .ph{aspect-ratio:16/10;min-height:0}
+</style>
+<style>
+.arena{padding-bottom:clamp(36px,7vh,72px);align-items:flex-end}
+.arena .bg{position:absolute;inset:0;background:url(assets/arena.jpg) center/cover no-repeat;animation:kb 26s ease-in-out infinite alternate;transform-origin:60% 45%}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.09)}}
+.arena::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(35,27,35,.96) 0%,rgba(35,27,35,.72) 24%,rgba(35,27,35,0) 58%),linear-gradient(180deg,rgba(35,27,35,.7) 0,rgba(35,27,35,0) 16%)}
+.arena .wrap{z-index:2}
+.arena .date{font-size:clamp(3rem,9vw,6.4rem);text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.arena .date small{color:var(--paper)}
+.arena .eyebrow{color:var(--gold)}
+.hl{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,196px),1fr))}
+.hl .card{padding:20px}
+.hl h3{font-size:1.08rem}
+.hl p{font-size:var(--s-sm)}
+.invite{display:flex;align-items:center;gap:16px;background:var(--ink-2);border-radius:20px;padding:18px 22px;box-shadow:0 0 0 1.500px var(--orange);font-size:var(--s-lg)}
+.invite b{font-family:var(--f-display)}
+</style>
+<section class="slide arena">
+  <div class="bg" role="img" aria-label="Mockup of the Buenas event inside MOA Arena"></div>
+  <div class="wrap stack" style="gap:12px">
+    <p class="eyebrow rv">Section 5 · Save the date</p>
+    <p class="date rv" style="--i:1"><span class="g">January 15</span><small>2027 · MOA Arena</small></p>
+  </div>
+</section>
+
+<!-- EVENT HIGHLIGHTS -->
+<section class="slide glow"><div class="wrap stack">
+  <p class="eyebrow rv">January 15 · MOA Arena</p>
+  <h2 class="rv" style="--i:1">What happens <span class="g">at the event</span></h2>
+  <div class="hl" style="margin-top:8px">
+    <div class="card rv" style="--i:2"><span class="ico"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4c0 3 1.500 4.500 3.500 4.500M17 6h3c0 3-1.500 4.500-3.500 4.500M12 14v4M8 20h8"/></svg></span><h3>Awarding and recognition</h3><p>Rising Hosts and Buenas Blazers, on stage.</p></div>
+    <div class="card rv" style="--i:3"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/></svg></span><h3>Direction of Buenas in 2027</h3><p>Where the company is headed.</p></div>
+    <div class="card rv" style="--i:4"><span class="ico"><svg viewBox="0 0 24 24"><rect x="6.500" y="2.500" width="11" height="19" rx="2.500"/><path d="M10.500 18.500h3"/><path d="M12 7v6M9.500 10.500L12 13l2.500-2.500"/></svg></span><h3>Buenas Host App launch</h3><p>The official launch.</p></div>
+    <div class="card rv" style="--i:5"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 9V6.500a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1V9a3 3 0 0 0 0 6v2.500a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V15a3 3 0 0 0 0-6z"/><path d="M14.500 6v3M14.500 11v2M14.500 15v3"/></svg></span><h3>Christmas Raffle Draw</h3><p>Tesla Model Y L, <span class="php">₱</span>1M cash from JILI and more, drawn live.</p></div>
+    <div class="card rv" style="--i:6"><span class="ico"><svg viewBox="0 0 24 24"><path d="M9 18V6l11-2.500V15"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="15" r="2.500"/></svg></span><h3>Live performances</h3><p>Local and international artists.</p></div>
+  </div>
+  <div class="invite rv" style="--i:7"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-3.600 2.900-6.500 6.500-6.500s6.500 2.900 6.500 6.500"/><path d="M19 8v6M16 11h6"/></svg></span><span>This event is for <b>Buenas members</b>. You can <b>invite potential Hosts</b>.</span></div>
+</div></section>
+
+<style>
+.aw{align-items:center}
+@media(min-width:880px){.aw{grid-template-columns:1.1fr .9fr}}
+.medal{width:clamp(84px,9vw,118px);height:auto;filter:drop-shadow(0 16px 30px rgba(0,0,0,.55)) drop-shadow(0 0 24px rgba(255,200,0,.25));animation:medalF 4s ease-in-out infinite alternate}
+@keyframes medalF{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-8px) rotate(3deg)}}
+.aw-pts{display:grid;gap:10px}
+.slide .aw h2{font-size:clamp(2rem,4.3vw,3.2rem)}
+.recv{gap:12px;padding:22px 24px}
+.recv .mini{background:var(--ink-2)}
+.alt .recv .mini{background:var(--ink-2)}
+.recv{background:var(--ink)}
+.track{margin-top:6px;max-width:520px}
+.tbar{height:14px;border-radius:7px;background:var(--ink-3);position:relative}
+.tbar i{position:absolute;inset:0;border-radius:7px;background:var(--grad);transform-origin:0 50%}
+.tbar::after{content:"";position:absolute;right:-6px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFF1A8,#FFD700 45%,#F7941D);box-shadow:0 0 22px rgba(255,200,0,.85)}
+html.js .tbar i{transform:scaleX(0);transition:transform 1.6s cubic-bezier(.3,.7,.2,1) .6s}
+html.js .in .tbar i{transform:scaleX(1)}
+html.js .tbar::after{opacity:0;transition:opacity .4s 2.1s}
+html.js .in .tbar::after{opacity:1}
+.tlab{display:flex;justify-content:space-between;gap:16px;margin-top:12px;font-size:var(--s-sm);color:var(--mute)}
+.tlab span:last-child{text-align:right}
+.tlab b{display:block;font-family:var(--f-display);color:var(--paper);font-size:1.05rem}
+</style>
+<!-- AWARDS -->
+<section class="slide alt"><div class="wrap two aw">
+  <div class="stack" style="gap:14px">
+    <div class="rv"><svg class="medal" viewBox="0 0 120 140" aria-hidden="true"><defs><linearGradient id="mgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1A8"/><stop offset=".45" stop-color="#FFD700"/><stop offset="1" stop-color="#F7941D"/></linearGradient></defs><path d="M38 80 26 134l22-10 12 16 8-50z" fill="#C8102E"/><path d="M82 80l12 54-22-10-12 16-8-50z" fill="#8A0D18"/><circle cx="60" cy="58" r="47" fill="url(#mgA)"/><circle cx="60" cy="58" r="37" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/><path d="M41 72l19-19 19 19M41 57l19-19 19 19" fill="none" stroke="#231B23" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <p class="eyebrow rv" style="--i:1">January 15 · Awarding and recognition</p>
+    <h2 class="rv" style="--i:2">Buenas <span class="g">Rising Host</span></h2>
+    <p class="lede rv" style="--i:3">The first major achievement a Host can reach.</p>
+    <div class="aw-pts">
+      <div class="card mini rv" style="--i:4"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/><path d="M4 4l16 16"/></svg></span><div><h3>No timeline</h3><p>Reach the qualifications anytime. There is no deadline.</p></div></div>
+      <div class="card mini rv" style="--i:5"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M12 13l1.2 2.400 2.600.4-1.900 1.800.5 2.600L12 19l-2.400 1.200.5-2.600-1.900-1.800 2.600-.4z"/></svg></span><div><h3>Awarded at the next Buenas event</h3><p>Qualify before January 15 and you go up on stage that day. Qualify after, and you are awarded at the next Buenas sales rally.</p></div></div>
+    </div>
+  </div>
+  <div class="card recv rv" style="--i:3">
+    <span class="tag2">What you receive</span>
+    <div class="card mini"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M6 21v-1.5a6 6 0 0 1 12 0V21"/><path d="M3 3l3.5 3.5M21 3l-3.5 3.5"/></svg></span><div><h3>Recognition on stage</h3><p>In front of the whole Buenas community</p></div></div><div class="card mini"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 8h10M7 11h6"/><circle cx="17" cy="16.5" r="2.6"/><path d="M15.6 18.8 15 22l2-1 2 1-.6-3.2"/></svg></span><div><h3>Certificate of recognition</h3></div></div><div class="card mini hot"><span class="ico"><svg viewBox="0 0 24 24"><path d="M8.5 3 3 6l2 5 3-1.3V21h8V9.7l3 1.3 2-5-5.5-3c-.7 1.8-2 2.8-3.5 2.8S9.2 4.8 8.5 3z"/></svg></span><div><h3>Limited-edition Buenas Rising Host shirt</h3></div></div>
+  </div>
+</div></section>
+
+<section class="slide glow left"><div class="wrap two aw">
+  <div class="stack" style="gap:14px">
+    <div class="rv"><svg class="medal" viewBox="0 0 120 140" aria-hidden="true"><defs><linearGradient id="mgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD700"/><stop offset=".5" stop-color="#F7941D"/><stop offset="1" stop-color="#D7141F"/></linearGradient></defs><path d="M60 5l47 17v44c0 35-22 57-47 70C35 123 13 101 13 66V22z" fill="url(#mgB)" stroke="#FFF1A8" stroke-width="3"/><path d="M60 26c5 15 22 22 22 44a22 22 0 0 1-44 0c0-11 6-18 11-24 2 9 7 12 9 12-2-11 0-22 2-32z" fill="#231B23"/><path d="M60 62c3 7 10 10 10 19a10 10 0 0 1-20 0c0-6 4-9 6-12 1 4 3 6 4 6-1-5 0-9 0-13z" fill="#FFD700"/></svg></div>
+    <p class="eyebrow rv" style="--i:1">January 15 · Awarding and recognition</p>
+    <h2 class="rv" style="--i:2">Buenas <span class="g">Blazers</span></h2>
+    <p class="lede rv" style="--i:3">A special achievement that only a few Hosts reach.</p>
+    <p class="rv" style="--i:4;max-width:46ch">For new Hosts who, through their effort and drive, hit the qualifications within their first 90 days.</p>
+    <div class="track rv" style="--i:5">
+      <div class="tbar"><i></i></div>
+      <div class="tlab"><span><b>Day 1</b>You register as a Host</span><span><b>Day 90</b>Last day to qualify</span></div>
+    </div>
+  </div>
+  <div class="card recv rv" style="--i:3">
+    <span class="tag2">What you receive</span>
+    <div class="card mini"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M6 21v-1.5a6 6 0 0 1 12 0V21"/><path d="M3 3l3.5 3.5M21 3l-3.5 3.5"/></svg></span><div><h3>Recognition on stage</h3><p>In front of the whole Buenas community</p></div></div><div class="card mini"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 8h10M7 11h6"/><circle cx="17" cy="16.5" r="2.6"/><path d="M15.6 18.8 15 22l2-1 2 1-.6-3.2"/></svg></span><div><h3>Certificate of recognition</h3></div></div><div class="card mini"><span class="ico"><svg viewBox="0 0 24 24"><path d="M8.5 3 3 6l2 5 3-1.3V21h8V9.7l3 1.3 2-5-5.5-3c-.7 1.8-2 2.8-3.5 2.8S9.2 4.8 8.5 3z"/></svg></span><div><h3>Limited-edition Rising Host shirt</h3></div></div><div class="card mini hot"><span class="ico"><svg viewBox="0 0 24 24"><path d="M8.5 3 4 6v15h4.5"/><path d="M15.5 3 20 6v15h-4.5"/><path d="M8.5 3c.8 1.8 2 2.8 3.5 2.8s2.7-1 3.5-2.8"/><path d="M12 6v15M8.5 21h7"/><path d="M15.5 11.5l1.5-1 1.5 1-1.5 1.200z"/></svg></span><div><h3>Limited-edition Buenas jacket</h3><p>With a Buenas Blazer patch</p></div></div>
+  </div>
+</div></section>
+
+<!-- CLOSING -->
+<style>
+.end .logo{height:clamp(28px,4vw,40px);width:auto;max-width:none;align-self:flex-start;flex:0 0 auto;margin-top:14px}
+</style>
+<section class="slide end glow"><div class="wrap stack">
+  <p class="eyebrow rv">Starting today</p>
+  <h2 class="h-sm rv" style="--i:1">Three moves <span class="g">before the year ends</span></h2>
+  <div class="grid" style="margin-top:2px">
+    <div class="card rv" style="--i:2"><span class="agn g">1</span><h3>Invite with the campaign</h3><p>The raffle, the coins and your 25% Player Commission run until January 14.</p></div>
+    <div class="card rv" style="--i:3"><span class="agn g">2</span><h3>Use the Host App</h3><p>In place of the Agent Center, and to see your Christmas Leaderboard rank.</p></div>
+    <div class="card rv" style="--i:4"><span class="agn g">3</span><h3>Join the Christmas Leaderboard</h3><p>Week 1 starts tomorrow, December 13.</p></div>
+  </div>
+  <div class="kd rv" style="--i:5">
+    <div class="wk"><b>Dec 13</b><span>Christmas Leaderboard, Week 1 starts</span></div>
+    <div class="wk"><b>Jan 9</b><span>Christmas Leaderboard ends</span></div>
+    <div class="wk"><b>Jan 14</b><span>Last day of the campaign and the 25%</span></div>
+    <div class="wk"><b>Jan 15</b><span>Buenas event at MOA Arena</span></div>
+  </div>
+</div></section>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var dots=document.getElementById('dots'),count=document.getElementById('count'),bar=document.getElementById('progress');
+
+  // Christmas commission calculator
+  var P='<span class="php">₱</span>';
+  function peso(n){return P+Math.round(n).toLocaleString('en-US')}
+  var inP=document.getElementById('inP'),inG=document.getElementById('inG');
+  function calc(){var p=+inP.value,g=+inG.value,t=p*g;
+    document.getElementById('lblP').textContent=p;
+    document.getElementById('lblG').innerHTML=peso(g);
+    document.getElementById('outR').innerHTML=peso(t*.2);
+    document.getElementById('outC').innerHTML=peso(t*.25);
+    document.getElementById('outX').innerHTML='+'+peso(t*.05);
+    document.getElementById('outE').innerHTML=peso(g*.25)}
+  inP.addEventListener('input',calc);inG.addEventListener('input',calc);calc();
+
+  // reveal + nav
+  slides.forEach(function(s,i){var d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Slide '+(i+1));d.onclick=function(){go(i)};dots.appendChild(d)});
+  function go(i){i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({behavior:'smooth',block:'start'})}
+  function current(){var y=window.scrollY+window.innerHeight*.4,k=0;slides.forEach(function(s,i){if(s.offsetTop<=y)k=i});return k}
+  function tick(){var k=current(),max=document.documentElement.scrollHeight-window.innerHeight;
+    bar.style.transform='scaleX('+(max>0?Math.min(1,window.scrollY/max):0)+')';
+    count.textContent=(k+1)+' / '+slides.length;
+    [].forEach.call(dots.children,function(d,i){d.classList.toggle('on',i===k)})}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.22});
+    slides.forEach(function(s){io.observe(s)});
+  }else slides.forEach(function(s){s.classList.add('in')});
+  slides[0].classList.add('in');
+  window.addEventListener('scroll',tick,{passive:true});window.addEventListener('resize',tick);tick();
+  window.addEventListener('keydown',function(e){
+    if(e.target.closest&&e.target.closest('button,input,select,textarea'))return;
+    if(['ArrowDown','PageDown',' ','ArrowRight'].indexOf(e.key)>-1){e.preventDefault();go(current()+1)}
+    else if(['ArrowUp','PageUp','ArrowLeft'].indexOf(e.key)>-1){e.preventDefault();go(current()-1)}
+  });
+})();
+</script>
+</body>
+</html>
