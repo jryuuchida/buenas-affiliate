@@ -773,6 +773,21 @@ html.js .in .pd .amt{opacity:1}
 </div></section>
 
 <style>
+.rh{align-items:center}
+@media(min-width:880px){.rh{grid-template-columns:1.25fr .75fr}}
+.rh-head{display:flex;align-items:center;gap:18px}
+.rh-head .eyebrow{margin-bottom:6px}
+.rh-head h2{font-size:clamp(2rem,4.3vw,3.2rem)}
+.rh-medal .medal{width:clamp(64px,7vw,92px)}
+.req{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.rq{padding:16px 18px;gap:2px}
+.rq b{font-family:var(--f-display);font-weight:800;font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.1;white-space:nowrap}
+.rq p{font-size:var(--s-sm);color:var(--paper)}
+@media(max-width:600px){.req{grid-template-columns:1fr}}
+.rh-get{background:var(--ink);gap:12px;padding:16px 16px 20px}
+.rh-shirt{margin:0;border-radius:16px;overflow:hidden;height:min(40vh,300px);background:#2a2a2e}
+.rh-shirt img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.rh-get .ck li{font-size:var(--s-sm)}
 .aw{align-items:center}
 @media(min-width:880px){.aw{grid-template-columns:1.1fr .9fr}}
 .medal{width:clamp(84px,9vw,118px);height:auto;filter:drop-shadow(0 16px 30px rgba(0,0,0,.55)) drop-shadow(0 0 24px rgba(255,200,0,.25));animation:medalF 4s ease-in-out infinite alternate}
@@ -796,20 +811,26 @@ html.js .in .tbar::after{opacity:1}
 .tlab b{display:block;font-family:var(--f-display);color:var(--paper);font-size:1.05rem}
 </style>
 <!-- AWARDS -->
-<section class="slide alt"><div class="wrap two aw">
+<section class="slide alt"><div class="wrap two rh">
   <div class="stack" style="gap:14px">
-    <div class="rv"><svg class="medal" viewBox="0 0 120 140" aria-hidden="true"><defs><linearGradient id="mgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1A8"/><stop offset=".45" stop-color="#FFD700"/><stop offset="1" stop-color="#F7941D"/></linearGradient></defs><path d="M38 80 26 134l22-10 12 16 8-50z" fill="#C8102E"/><path d="M82 80l12 54-22-10-12 16-8-50z" fill="#8A0D18"/><circle cx="60" cy="58" r="47" fill="url(#mgA)"/><circle cx="60" cy="58" r="37" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/><path d="M41 72l19-19 19 19M41 57l19-19 19 19" fill="none" stroke="#231B23" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <p class="eyebrow rv" style="--i:1">January 15 · Awarding and recognition</p>
-    <h2 class="rv" style="--i:2">Buenas <span class="g">Rising Host</span></h2>
-    <p class="lede rv" style="--i:3">The first major achievement a Host can reach.</p>
-    <div class="aw-pts">
-      <div class="card mini rv" style="--i:4"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/><path d="M4 4l16 16"/></svg></span><div><h3>No timeline</h3><p>Reach the qualifications anytime. There is no deadline.</p></div></div>
-      <div class="card mini rv" style="--i:5"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M12 13l1.2 2.400 2.600.4-1.900 1.800.5 2.600L12 19l-2.400 1.200.5-2.600-1.900-1.800 2.600-.4z"/></svg></span><div><h3>Awarded at the next Buenas event</h3><p>Qualify before January 15 and you go up on stage that day. Qualify after, and you are awarded at the next Buenas sales rally.</p></div></div>
+    <div class="rh-head rv"><div class="rh-medal"><svg class="medal" viewBox="0 0 120 140" aria-hidden="true"><defs><linearGradient id="mgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1A8"/><stop offset=".45" stop-color="#FFD700"/><stop offset="1" stop-color="#F7941D"/></linearGradient></defs><path d="M38 80 26 134l22-10 12 16 8-50z" fill="#C8102E"/><path d="M82 80l12 54-22-10-12 16-8-50z" fill="#8A0D18"/><circle cx="60" cy="58" r="47" fill="url(#mgA)"/><circle cx="60" cy="58" r="37" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/><path d="M41 72l19-19 19 19M41 57l19-19 19 19" fill="none" stroke="#231B23" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><p class="eyebrow">January 15 · Awarding and recognition</p><h2>Buenas <span class="g">Rising Host</span></h2></div></div>
+    <p class="lede rv" style="--i:1">The first major achievement a Host can reach.</p>
+    <span class="tag2 rv" style="--i:2">Requirements</span>
+    <div class="req">
+      <div class="card rq rv" style="--i:3"><b class="g">15+</b><p>Unique depositors</p></div>
+      <div class="card rq rv" style="--i:4"><b class="g"><span class="php">₱</span>5,000+</b><p>Accumulated commission</p></div>
+      <div class="card rq rv" style="--i:5"><b class="g"><span class="php">₱</span>30,000+</b><p>Total deposits</p></div>
     </div>
+    <div class="card mini rv" style="--i:6"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/><path d="M4 4l16 16"/></svg></span><div><h3>No timeframe</h3><p>Qualify anytime. You are awarded at the next Buenas sales rally.</p></div></div>
   </div>
-  <div class="card recv rv" style="--i:3">
+  <div class="card rh-get rv" style="--i:3">
+    <figure class="rh-shirt"><img src="assets/rising-shirt.jpg" alt="The limited-edition Buenas Rising Host shirt"></figure>
     <span class="tag2">What you receive</span>
-    <div class="card mini"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M6 21v-1.5a6 6 0 0 1 12 0V21"/><path d="M3 3l3.5 3.5M21 3l-3.5 3.5"/></svg></span><div><h3>Recognition on stage</h3><p>In front of the whole Buenas community</p></div></div><div class="card mini"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 8h10M7 11h6"/><circle cx="17" cy="16.5" r="2.6"/><path d="M15.6 18.8 15 22l2-1 2 1-.6-3.2"/></svg></span><div><h3>Certificate of recognition</h3></div></div><div class="card mini hot"><span class="ico"><svg viewBox="0 0 24 24"><path d="M8.5 3 3 6l2 5 3-1.3V21h8V9.7l3 1.3 2-5-5.5-3c-.7 1.8-2 2.8-3.5 2.8S9.2 4.8 8.5 3z"/></svg></span><div><h3>Limited-edition Buenas Rising Host shirt</h3></div></div>
+    <ul class="ck">
+      <li><span><b>Called and recognized on stage</b></span></li>
+      <li><span><b>Certificate</b> from Buenas</span></li>
+      <li><span><b>Limited-edition Rising Host shirt</b></span></li>
+    </ul>
   </div>
 </div></section>
 
